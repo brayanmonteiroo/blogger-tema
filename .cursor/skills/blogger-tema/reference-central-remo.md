@@ -55,11 +55,29 @@ Não reverter estas escolhas sem pedido explícito. Arquivo canônico: `central-
 ## SEO e compartilhamento (só código)
 
 - Meta description reserva na capa se `!data:view.description`
-- Open Graph + twitter:card quando há featured image
+- Open Graph + Twitter (`twitter:title|description|card|image`)
+- Com featured image: `og:image` / `twitter:image` 1200×630 + `summary_large_image`
+- Sem destaque: fallback = `displayUrl` do Image1 (logo) + `twitter:card=summary`
+- Se trocar a logo no Layout, atualizar também a URL hardcoded do fallback OG no `<head>`
 - `h1.sr` só na capa: “Central do Remo – notícias e opinião sobre o Clube do Remo”
+- Header `title` **não** usa `h1` (evita dois h1)
 - Cards: srcset 400–1600; alt = título; width/height para CLS
+- Fontes: Barlow 700/800 + Inter 400/600/700 apenas
 - Manter `all-head-content`; não duplicar structured data nativo sem necessidade
 - Facebook: testar link da **matéria** no Sharing Debugger; scrape again por cache
+
+## Opções do gadget Blog (Layout)
+
+No markup de `artigo` / `cartao`, respeitar:
+
+| Setting | Efeito |
+|---------|--------|
+| `showAuthor` | “Por …” na matéria |
+| `showTimestamp` | data na matéria |
+| `showLabels` | tag do topo + lista `#marcadores` + tags nos cards |
+| `showShareButtons` | bloco Compartilhe |
+
+Defaults no XML: autor/data/marcadores/share ligados (`showAuthor=true`).
 
 ## Comentários (dark mode)
 
@@ -76,15 +94,17 @@ Não reverter estas escolhas sem pedido explícito. Arquivo canônico: `central-
 ## Aplicar mudanças sem perder Layout
 
 1. Só CSS → Personalizar → Adicionar CSS (quando possível)
-2. Estrutura → editar este XML com gadgets intactos → Restaurar
+2. Estrutura → editar este XML com gadgets intactos → `./scripts/check-theme.sh` → Restaurar
 3. Depois de mudanças no painel Layout → novo backup antes da próxima edição estrutural
 
 ## Regressões conhecidas a evitar
 
-1. Entregar XML sem `Image1`/`Image2` (ou sem `displayUrl`)
+1. Entregar XML sem `Image1`/`Image2` (ou sem `displayUrl`) — o gate pega
 2. Reintroduzir Attribution / “Tecnologia do Blogger”
 3. Voltar imagem pelo Header em vez das seções de logo
 4. Forçar `background:#fff` nos comentários no dark mode
 5. Threshold do “voltar ao topo” alto demais (ex.: 600px) em páginas curtas
 6. PopularPosts só no “último ano” quando o produto esperado é semana
-7. Remover `h1.sr` da capa ou criar segundo `h1` na matéria
+7. Remover `h1.sr` da capa ou criar segundo `h1` (Header `title` ou matéria)
+8. Ignorar `data:this.show*` no Blog depois de customizar o markup
+9. Fallback OG da capa desatualizado após trocar a logo

@@ -22,7 +22,7 @@ Padrão de qualidade para editar o tema em [`central-do-remo.xml`](../../../cent
 | Tipo | Como aplicar |
 |------|----------------|
 | Só visual (cor, borda, hover) | Preferir orientar `Tema → Personalizar → Avançado → Adicionar CSS` se o usuário não quiser restaurar o XML |
-| Estrutura / markup / novos gadgets | Editar o XML **preservando** todos os `b:widget-settings` existentes |
+| Estrutura / markup / novos gadgets | Editar o XML **preservando** todos os `b:widget-settings` existentes; rodar `./scripts/check-theme.sh` |
 | Após o usuário mexer no Layout | Pedir backup (`Tema → Fazer backup`) e usar esse arquivo como base |
 
 ### Preservar gadgets críticos
@@ -47,13 +47,25 @@ Detalhes e links oficiais: [reference-layout.md](reference-layout.md)
 Fazer no XML o que o tema controla; o resto fica com o autor do blog.
 
 - **Heading**: um `h1` por página (capa: `h1.sr` com nome + assunto; matéria: título; marcador/busca/arquivo: contexto). Cards da capa em `h2`
-- **Open Graph**: `og:title`, `og:description`, `og:url`, `og:type`, `og:image` (1200×630 quando houver destaque). Capa sem featured image pode ficar sem `og:image`
+- **Open Graph / Twitter**: `og:*` + `twitter:title|description|card|image`; com destaque usar 1200×630; sem destaque, fallback da logo (`Image1` `displayUrl`)
+- **Blog (Layout)**: no markup de `artigo`/`cartao`, respeitar `data:this.showAuthor`, `showTimestamp`, `showLabels`, `showShareButtons`
 - **Imagens**: `resizeImage` + `srcset` (400/800/1200/1600); primeiro card `fetchpriority=high` / eager; demais lazy; `alt` = título; dimensões explícitas
-- **A11y**: skip link, `nav` no menu principal, textos `.sr` fiéis (sem keyword stuffing)
+- **Fontes**: só pesos usados no CSS (Barlow 700/800, Inter 400/600/700)
+- **A11y**: skip link, `nav` no menu principal, textos `.sr` fiéis (sem keyword stuffing); Header sem `h1` (o `h1` fica no Blog)
 - **Dark mode / comentários**: não forçar fundo branco no editor de comentários; CSS de rodapé não pode vazar para `#comments`
 - Dados estruturados: preferir os nativos do Blogger (`all-head-content`); evitar JSON-LD duplicado
 
 Decisões e armadilhas deste tema: [reference-central-remo.md](reference-central-remo.md)
+
+## Gate local
+
+Após editar o XML e **antes** de sugerir Restaurar:
+
+```bash
+./scripts/check-theme.sh
+```
+
+Exit 0 obrigatório. O script valida seções/widgets críticos, `displayUrl` das logos, links do menu do rodapé e ausência de Attribution.
 
 ## Fora do escopo (não resolver na skill)
 
@@ -61,16 +73,18 @@ Search Console, `robots.txt`, texto dos posts, meta descrição preenchida no ed
 
 ## Checklist antes de entregar
 
+- [ ] `./scripts/check-theme.sh` passou
 - [ ] XML bem formado (tags Blogger/`b:` fechadas; CDATA intacto)
 - [ ] Seções com `id` estável e `name` úteis no Layout
 - [ ] Gadgets críticos presentes com settings (logos com `displayUrl`)
 - [ ] `showaddelement` / `locked` / `maxwidgets` coerentes com a intenção
-- [ ] Sem regressão: Attribution do Blogger no rodapé, logo só no Header, fundo branco forçado nos comentários
+- [ ] Sem regressão: Attribution do Blogger no rodapé, logo só no Header, fundo branco forçado nos comentários, `h1` no Header
 - [ ] Se a mudança for só CSS e o usuário teme perder Layout: oferecer CSS no Personalizar
 
 ## Como o usuário aplica
 
-1. Backup atual (se mexeu no Layout).
-2. `Tema → Restaurar` com o XML (ou colar HTML só se souber o risco).
-3. Ctrl+F5; conferir Layout (logos, menu do rodapé).
-4. Open Graph: Sharing Debugger do Facebook + scrape again no link da **matéria**.
+1. `./scripts/check-theme.sh`
+2. Backup atual (se mexeu no Layout).
+3. `Tema → Restaurar` com o XML (ou colar HTML só se souber o risco).
+4. Ctrl+F5; conferir Layout (logos, menu do rodapé).
+5. Open Graph: Sharing Debugger do Facebook + scrape again no link da **matéria**.
