@@ -115,7 +115,7 @@ No markup de `artigo` / `cartao`, respeitar:
 | `showAuthor` | “Por …” na meta da matéria |
 | `showTimestamp` | data (+ atualização se houver) na meta |
 | `showLabels` | tag do topo + cats na meta + `#marcadores` + tags nos cards |
-| `showShareButtons` | bloco Compartilhe |
+| `showShareButtons` | no Layout; no `artigo` o share é **sempre** exibido (`data:this` = post e a flag some) |
 
 Defaults no XML: autor/data/marcadores/share ligados (`showAuthor=true`).
 
