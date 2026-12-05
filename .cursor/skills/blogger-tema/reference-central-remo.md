@@ -1,0 +1,90 @@
+# Referência — decisões do tema Central do Remo
+
+Não reverter estas escolhas sem pedido explícito. Arquivo canônico: `central-do-remo.xml`.
+
+## Identidade visual
+
+- Cores: `--navy` (`#071a3d`), `--accent` (`#1e5eff`); variáveis no `b:skin` (grupo “Cores do Remo”)
+- Tipografia: Barlow Condensed (títulos) + Inter (corpo)
+- Tema claro/escuro: `data-theme` + `localStorage` chave `tema`
+- Controle `logoRadius` (grupo “Logos”): `0px` quadrada → `~16px` cantos → `100px` redonda (padrão)
+
+## Logos (Layout)
+
+| Seção | id | Widget | Uso |
+|-------|-----|--------|-----|
+| Logo do topo | `logo_topo` | `Image1` | Ao lado do título; max-height ~52px |
+| Logo do rodapé | `logo_rodape` | `Image2` | Acima de “Central do Remo”; max-height ~96px |
+
+- CSS: `.logo img` usa `border-radius: var(--logo-radius)`, anel claro e sombra
+- Seção sem widget: `.logo:not(:has(.widget)){display:none}`
+- **Cabeçalho** (`Header1`): título em texto; `useImage=false` — não depender da imagem nativa do Header
+- Armadilha: XML sem `displayUrl` dos Image → logos somem ao Restaurar
+
+## Seções do Layout (mapa)
+
+| name no painel | id | showaddelement | Notas |
+|----------------|-----|----------------|--------|
+| Logo do topo | `logo_topo` | true | maxwidgets=1 |
+| Cabeçalho | `header` | false | Header locked |
+| Busca | `search_top` | false | |
+| Menu | `page_list_top` | true | PageList |
+| Faixa abaixo do menu | `destaque_topo` | true | banner/aviso |
+| Antes das postagens | `antes_posts` | true | |
+| Postagens | `page_body` | false | Blog locked |
+| Depois das postagens | `depois_posts` | true | |
+| Barra lateral | `sidebar_bottom` | true | preferred; PopularPosts, Label, Profile, AdSense, Archive |
+| Logo do rodapé | `logo_rodape` | true | maxwidgets=1 |
+| Rodapé colunas 1–3 | `rodape_1..3` | true | |
+| Texto do rodapé | `sobre_rodape` | true | Text1 editável |
+| Menu do rodapé | `menu_rodape` | true | LinkList1 |
+
+## Rodapé
+
+- **Sem** “Tecnologia do Blogger” / Attribution
+- Texto: gadget Text (“Notícias e opinião…”)
+- Menu: LinkList com Sobre, Política de Privacidade, Política de Cookies  
+  URLs: `/p/sobre.html`, `/p/politica-de-privacidade.html`, `/p/politica-de-cookies.html`
+
+## Sidebar
+
+- **Mais lidas** (`PopularPosts1`): `timeRange=LAST_WEEK`, miniaturas no markup do tema (`resizeImage` 144, 1:1). Ordem pode diferir do painel de estatísticas (períodos/atraso de recálculo)
+- **Marcadores** / **Arquivo** / **Quem sou eu**: hovers alinhados ao restante do tema
+- **Profile**: foto 96px, redonda, anel accent + sombra; hover scale/brilho; “Ver meu perfil completo” como botão pill
+
+## SEO e compartilhamento (só código)
+
+- Meta description reserva na capa se `!data:view.description`
+- Open Graph + twitter:card quando há featured image
+- `h1.sr` só na capa: “Central do Remo – notícias e opinião sobre o Clube do Remo”
+- Cards: srcset 400–1600; alt = título; width/height para CLS
+- Manter `all-head-content`; não duplicar structured data nativo sem necessidade
+- Facebook: testar link da **matéria** no Sharing Debugger; scrape again por cache
+
+## Comentários (dark mode)
+
+- `#comment-editor`: modo claro com fundo branco; em dark: `filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen` (conteúdo interno é do Google)
+- Efeito colateral: botão de login e avatars dentro da caixa podem ter cores alteradas
+- Estilos de rodapé **não** devem atingir `#comments`
+
+## UX
+
+- Skip link `.sr` → `#conteudo`
+- Botão voltar ao topo: aparece após ~**200px** de scroll; também verifica na carga (página aberta no meio)
+- Hovers em links de arquivo, popular, labels, profile, botões
+
+## Aplicar mudanças sem perder Layout
+
+1. Só CSS → Personalizar → Adicionar CSS (quando possível)
+2. Estrutura → editar este XML com gadgets intactos → Restaurar
+3. Depois de mudanças no painel Layout → novo backup antes da próxima edição estrutural
+
+## Regressões conhecidas a evitar
+
+1. Entregar XML sem `Image1`/`Image2` (ou sem `displayUrl`)
+2. Reintroduzir Attribution / “Tecnologia do Blogger”
+3. Voltar imagem pelo Header em vez das seções de logo
+4. Forçar `background:#fff` nos comentários no dark mode
+5. Threshold do “voltar ao topo” alto demais (ex.: 600px) em páginas curtas
+6. PopularPosts só no “último ano” quando o produto esperado é semana
+7. Remover `h1.sr` da capa ou criar segundo `h1` na matéria
