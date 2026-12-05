@@ -1,16 +1,21 @@
 # Referência — Layout e tema Blogger (oficial)
 
-Resumo operacional. Em dúvida, preferir a documentação do Google.
+**A documentação do Google é a fonte da verdade.** Este arquivo é só atalho operacional. Se algo aqui, na skill, num tutorial ou no Blogger Kit divergir do Google, **siga o Google**.
 
 ## Fontes
 
-- [Page elements tags for layouts](https://support.google.com/blogger/answer/46888) — seções e widgets no XML
-- [Blogger Help](https://support.google.com/blogger) — Layout, Tema, Personalizar
+### Oficiais (autoridade)
 
-Referências comunitárias úteis (não oficiais; validar contra o comportamento real):
+- [Page elements tags for layouts](https://support.google.com/blogger/answer/46888) — `b:section`, widgets, `showaddelement`, `growth`, `maxwidgets`
+- [Ajuda do Blogger](https://support.google.com/blogger) — Layout, Tema, Personalizar
+
+### Comunitárias (secundárias — validar sempre)
 
 - [Root attributes (layoutsVersion)](https://blogger.fineshop.app/docs/theme-xml/reference/root-attributes)
 - [b:section](https://blogger.fineshop.app/docs/theme-xml/layout/sections)
+- [Layout editor](https://blogger.fineshop.app/docs/theme-xml/guides/layout-editor)
+
+Não implementar comportamento de Layout “de cabeça”: consultar a doc oficial (ou este resumo + o link) antes de alterar seções, `growth` ou `b:template-skin`.
 
 ## Root do tema (Layouts v3)
 
@@ -36,8 +41,20 @@ Também: namespaces `xmlns:b`, `xmlns:data`, `xmlns:expr`.
 | `name` | Não | Título no painel Layout |
 | `maxwidgets` | Não | Limite de gadgets na seção |
 | `showaddelement` | Não | `yes`/`true` = mostra “Adicionar gadget”; `no`/`false` = oculta |
-| `growth` | Não | `vertical` (padrão) ou `horizontal` — arranjo no editor |
+| `growth` | Não | `vertical` (padrão) ou `horizontal` — arranjo dos **widgets dentro** da seção no editor ([docs](https://support.google.com/blogger/answer/46888)) |
 | `preferred` | Não | Marca seção principal (ex.: barra lateral) |
+
+### Como o painel Layout espelha o site
+
+1. **`growth`**: só empilha/lado a lado os gadgets **de uma** seção — não posiciona seções irmãs.
+2. **HTML em volta** das seções: permitido e recomendado (wrapper de colunas, pilha do rodapé, etc.).
+3. **`b:template-skin`** com seletores `body#layout …`: é o lugar oficial para o editor ficar parecido com o blog.
+
+**Armadilhas do editor:**
+- Blogger aplica `float` nas `.section` — rodapé sem `clear`/`float:none` sobe ao lado da sidebar.
+- Não usar `display:flex` no `<main>` sem `flex-direction:column !important`: Antes|Postagens|Depois viram **3 colunas**. Preferir `main`/`sidebar` com float clássico e seções internas em `block` 100%.
+
+Rodapé deste tema: `footer-stack` (coluna: logo → título → texto → menu) + `footer-cols` (grid 3 colunas opcionais).
 
 Ao salvar o tema, o Blogger grava quais widgets estão em cada seção. Restaurar XML **sem** esses widgets remove o que o usuário adicionou pelo Layout.
 

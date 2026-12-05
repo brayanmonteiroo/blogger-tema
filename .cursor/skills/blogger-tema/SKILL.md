@@ -1,21 +1,32 @@
 ---
 name: blogger-tema
 description: >-
-  Mantém qualidade e conformidade do tema Blogger Central do Remo (XML Layouts
-  v3, seções, gadgets, logos, SEO via código, Open Graph, dark mode). Use ao
-  editar central-do-remo.xml, Layout, widgets/gadgets, logos do topo/rodapé,
-  comentários, PopularPosts, ou boas práticas oficiais de tema Blogger.
+  Mantém o tema Blogger Central do Remo alinhado à documentação oficial do
+  Google (seções, widgets, Layout, template-skin) e ao XML do repo. Use ao
+  editar central-do-remo.xml, Layout, gadgets, logos, SEO/Open Graph, dark mode
+  ou qualquer dúvida de tema Blogger — consultar a doc oficial antes de inventar.
 ---
 
 # Blogger Tema — Central do Remo
 
-Padrão de qualidade para editar o tema em [`central-do-remo.xml`](../../../central-do-remo.xml). Seguir a documentação oficial de Layout e preservar gadgets do backup.
+Padrão de qualidade para editar o tema em [`central-do-remo.xml`](../../../central-do-remo.xml).
 
-## Fonte da verdade
+## Fonte da verdade (ordem obrigatória)
 
-1. Partir **sempre** do XML atual do repositório (já inclui settings de gadgets).
-2. **Nunca** regenerar um “tema limpo” sem os `b:widget` / `b:widget-settings` — isso apaga logos, menus e configs do Layout.
-3. IDs de seção (`logo_topo`, `header`, `page_body`, `logo_rodape`, etc.) são estáveis: não renomear sem necessidade.
+1. **Documentação oficial do Blogger (Google)** — autoridade máxima para XML de tema, `b:section`, widgets, Layout e atributos (`showaddelement`, `growth`, `maxwidgets`, `locked`, etc.).
+   - [Page elements tags for layouts](https://support.google.com/blogger/answer/46888)
+   - [Ajuda do Blogger](https://support.google.com/blogger)
+2. **Este repositório** — `central-do-remo.xml` + [reference-central-remo.md](reference-central-remo.md) para decisões e gadgets já configurados.
+3. **Resumo operacional** — [reference-layout.md](reference-layout.md) (atalho; se conflitar com o Google, prevalece o Google).
+4. **Fontes comunitárias** (Blogger Kit, blogs, Stack Overflow) — só apoio. **Nunca** substituem a doc oficial. Validar no blog real antes de confiar.
+
+### Regras anti-merda
+
+- Dúvida sobre Layout/seções/widgets → **abrir/ler a doc oficial** (ou o resumo em `reference-layout.md` + o link do Google) **antes** de editar.
+- Não “adivinhar” atributos nem reinventar o painel Layout com gambiarra sem checar `growth`, HTML em volta das seções e `b:template-skin` / `body#layout`.
+- Partir **sempre** do XML atual do repo (já inclui settings de gadgets).
+- **Nunca** regenerar um “tema limpo” sem os `b:widget` / `b:widget-settings` — apaga logos, menus e configs do Layout.
+- IDs de seção (`logo_topo`, `header`, `page_body`, `logo_rodape`, etc.) são estáveis: não renomear sem necessidade.
 
 ## Workflow de mudança
 
@@ -33,14 +44,17 @@ Ao editar o XML, **não remover nem esvaziar**:
 - `LinkList1` em `#menu_rodape` (Sobre, Privacidade, Cookies)
 - `Header1`, `Blog1`, `PopularPosts1`, `Profile1`, `Text1` e demais widgets já configurados
 
-## Layout (regras oficiais)
+## Layout (resumo; doc Google manda)
 
 - Tema: `b:layoutsVersion='3'`, `b:defaultwidgetversion='2'`, `b:responsive='true'`
-- `b:section`: `id` único (obrigatório); `name` legível no painel; `showaddelement` controla “Adicionar gadget”; `maxwidgets` quando a seção deve ter limite; `locked='true'` só em gadgets que não devem ser movidos/excluídos
-- Seção **só** contém widgets; HTML/wrappers ficam **fora** da seção
-- Classes comuns (`header`, `main`, `sidebar`, `footer`) ajudam migração entre temas
+- `b:section`: `id` único; `name` no painel; `showaddelement`; `maxwidgets`; `growth` = widgets **dentro** da seção; `locked` nos gadgets que não saem
+- Seção **só** widgets; HTML/wrappers **fora** da seção
+- Painel Layout ≠ site automático: espelhar com HTML em volta + `b:template-skin` (`body#layout`)
+- **Layout validado (não regredir):** float clássico no meio (`main` 66% / sidebar 32%); Antes→Posts→Depois em bloco 100%; rodapé empilhado; só `#rodape_1/2/3` lado a lado; **nunca** `display:flex` row no `<main>`
+- **Profile:** nome em texto; só “Ver meu perfil completo” é link
+- **Logos:** mesmo anel accent do Quem sou eu (não voltar ao ring branco genérico)
 
-Detalhes e links oficiais: [reference-layout.md](reference-layout.md)
+Antes de mudar estrutura de Layout: reler [reference-layout.md](reference-layout.md) e a [doc oficial](https://support.google.com/blogger/answer/46888).
 
 ## Qualidade via código do tema
 
@@ -77,7 +91,8 @@ Search Console, `robots.txt`, texto dos posts, meta descrição preenchida no ed
 - [ ] XML bem formado (tags Blogger/`b:` fechadas; CDATA intacto)
 - [ ] Seções com `id` estável e `name` úteis no Layout
 - [ ] Gadgets críticos presentes com settings (logos com `displayUrl`)
-- [ ] `showaddelement` / `locked` / `maxwidgets` coerentes com a intenção
+- [ ] `showaddelement` / `locked` / `maxwidgets` / `growth` coerentes com a doc oficial
+- [ ] Mudança de Layout conferida contra a doc Google (não só “achismo” / CSS solto)
 - [ ] Sem regressão: Attribution do Blogger no rodapé, logo só no Header, fundo branco forçado nos comentários, `h1` no Header
 - [ ] Se a mudança for só CSS e o usuário teme perder Layout: oferecer CSS no Personalizar
 

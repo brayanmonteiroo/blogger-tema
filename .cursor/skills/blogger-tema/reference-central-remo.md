@@ -2,12 +2,15 @@
 
 Não reverter estas escolhas sem pedido explícito. Arquivo canônico: `central-do-remo.xml`.
 
+Para **como** o Blogger trata seções/Layout/widgets, a fonte da verdade continua sendo a [documentação oficial](https://support.google.com/blogger/answer/46888) — este arquivo só registra decisões deste tema em cima dessa base.
+
 ## Identidade visual
 
 - Cores: `--navy` (`#071a3d`), `--accent` (`#1e5eff`); variáveis no `b:skin` (grupo “Cores do Remo”)
 - Tipografia: Barlow Condensed (títulos) + Inter (corpo)
 - Tema claro/escuro: `data-theme` + `localStorage` chave `tema`
 - Controle `logoRadius` (grupo “Logos”): `0px` quadrada → `~16px` cantos → `100px` redonda (padrão)
+- Painel **Layout** (`b:template-skin`): cabeçalho em flex (linha); meio com **float clássico** (`main` 66% left, sidebar 32% right) e Antes/Posts/Depois em `display:block` 100% (nunca `flex` row no `<main>` — vira 3 colunas); rodapé `clear:both` empilhado; só `#rodape_1/2/3` com `float:left` lado a lado.
 
 ## Logos (Layout)
 
@@ -16,7 +19,7 @@ Não reverter estas escolhas sem pedido explícito. Arquivo canônico: `central-
 | Logo do topo | `logo_topo` | `Image1` | Ao lado do título; max-height ~52px |
 | Logo do rodapé | `logo_rodape` | `Image2` | Acima de “Central do Remo”; max-height ~96px |
 
-- CSS: `.logo img` usa `border-radius: var(--logo-radius)`, anel claro e sombra
+- CSS das logos (topo e rodapé) = **mesmo anel do Quem sou eu**: borda clara + `box-shadow: 0 0 0 2px var(--accent)`; hover scale + brilho; `border-radius: var(--logo-radius)`
 - Seção sem widget: `.logo:not(:has(.widget)){display:none}`
 - **Cabeçalho** (`Header1`): título em texto; `useImage=false` — não depender da imagem nativa do Header
 - Armadilha: XML sem `displayUrl` dos Image → logos somem ao Restaurar
@@ -49,8 +52,12 @@ Não reverter estas escolhas sem pedido explícito. Arquivo canônico: `central-
 ## Sidebar
 
 - **Mais lidas** (`PopularPosts1`): `timeRange=LAST_WEEK`, miniaturas no markup do tema (`resizeImage` 144, 1:1). Ordem pode diferir do painel de estatísticas (períodos/atraso de recálculo)
-- **Marcadores** / **Arquivo** / **Quem sou eu**: hovers alinhados ao restante do tema
-- **Profile**: foto 96px, redonda, anel accent + sombra; hover scale/brilho; “Ver meu perfil completo” como botão pill
+- **Marcadores** / **Arquivo**: hovers alinhados ao restante do tema
+- **Profile (Quem sou eu)**:
+  - Nome (`Equipe Central do Remo` / display name) = **texto**, não link
+  - Foto = sem `<a>` em volta
+  - **Um único link**: “Ver meu perfil completo” (`.visit-profile`, botão pill)
+  - Foto 96px, redonda, anel surface + accent (mesmo visual das logos)
 
 ## SEO e compartilhamento (só código)
 

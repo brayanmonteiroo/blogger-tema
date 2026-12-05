@@ -180,8 +180,7 @@ html[data-theme=dark] #comment-editor{filter:invert(1) hue-rotate(180deg);mix-bl
 .BlogArchive .post-count{margin-left:6px;color:var(--muted);font-size:.85rem}
 .BlogArchive .post-count::before{content:'('}
 .BlogArchive .post-count::after{content:')'}
-.BlogArchive a,.Profile a{color:var(--text)}
-.Profile .profile-img{width:72px;height:72px;border-radius:50%;float:none}
+.BlogArchive a{color:var(--text)}
 .Profile svg{width:48px;height:48px;fill:var(--muted)}
 .Profile dl,.Profile dd{margin:0 0 10px}
 .show-more,.show-less{display:inline-block;margin-top:10px;font-size:.85rem;cursor:pointer;color:var(--link)}
@@ -197,8 +196,20 @@ html[data-theme=dark] #comment-editor{filter:invert(1) hue-rotate(180deg);mix-bl
 .logo:not(:has(.widget)){display:none}
 .logo .widget h2,.logo .widget h3,.logo .caption{display:none}
 .logo .widget-content{line-height:0}
-.logo img{display:block;width:auto;height:auto;max-width:100%;object-fit:contain;border-radius:var(--logo-radius);box-shadow:0 0 0 2px rgba(255,255,255,.18),0 4px 14px rgba(0,0,0,.3);transition:transform .2s}
-.logo a:hover img{transform:scale(1.05)}
+/* Mesmo anel do Quem sou eu (borda surface + ring accent) */
+.logo img{
+  display:block;width:auto;height:auto;max-width:100%;object-fit:contain;
+  border-radius:var(--logo-radius);border:3px solid var(--surface);
+  box-shadow:0 0 0 2px var(--accent),0 6px 18px rgba(0,0,0,.3);
+  transition:transform .25s,box-shadow .25s;
+}
+.logo a:hover img{
+  transform:scale(1.07);
+  box-shadow:0 0 0 3px var(--accent),0 0 22px rgba(30,94,255,.65);
+}
+/* No navy do topo/rodapé, a “surface” do anel interno fica clara */
+.topbar .logo img,footer.footer .logo img{border-color:rgba(255,255,255,.92)}
+
 .logo-top{flex:none}
 .logo-top img{max-height:52px;max-width:120px}
 .logo-bottom{margin-bottom:12px}
@@ -218,23 +229,37 @@ footer.footer .area a{color:var(--link)}
 .nav .widget h2,.nav .widget h3.title{display:none}
 
 /* Efeitos de hover */
-.Profile a,.BlogArchive a,.popular a{transition:color .2s,transform .2s}
-.Profile a:hover,.BlogArchive a:hover,.popular a:hover{color:var(--link)}
-.Profile .profile-link{display:inline-block}
-.Profile a.profile-link:hover{transform:translateX(4px);text-decoration:underline;text-underline-offset:4px}
-.Profile .profile-img{transition:transform .2s,box-shadow .2s}
-.Profile a:hover .profile-img{transform:scale(1.06);box-shadow:0 0 0 3px var(--accent)}
+.BlogArchive a,.popular a{transition:color .2s,transform .2s}
+.BlogArchive a:hover,.popular a:hover{color:var(--link)}
 .Label li a{transition:background-color .2s,border-color .2s,color .2s}
 .Label li a:hover{background:var(--accent);color:#fff}
 .btn,.share a,.share button,.search button{transition:filter .2s,transform .2s}
 .btn:hover,.share a:hover,.share button:hover,.search button:hover{filter:brightness(1.15);transform:translateY(-2px)}
 
-/* Foto do Quem sou eu */
-.Profile .individual{text-align:center}
-.Profile .profile-img{width:96px;height:96px;object-fit:cover;border-radius:50%;margin:4px auto 12px;display:block;float:none;border:3px solid var(--surface);box-shadow:0 0 0 2px var(--accent),0 6px 18px rgba(0,0,0,.3);transition:transform .25s,box-shadow .25s}
-.Profile a:hover .profile-img{transform:scale(1.07);box-shadow:0 0 0 3px var(--accent),0 0 22px rgba(30,94,255,.65)}
-.Profile .profile-link.visit-profile,.Profile a.visit-profile{margin-top:4px;padding:7px 18px;border:1px solid var(--line);border-radius:99px;font-size:.85rem}
-.Profile a.visit-profile:hover{border-color:var(--accent);transform:translateY(-2px);text-decoration:none}
+/* Quem sou eu: nome em texto; só “Ver meu perfil” é link */
+.Profile .individual,.Profile .team-member{text-align:center}
+.Profile .profile-name{display:block;margin:0 0 8px;font-weight:700;color:var(--title)}
+.Profile .profile-img{
+  width:96px;height:96px;object-fit:cover;border-radius:50%;
+  margin:4px auto 12px;display:block;float:none;
+  border:3px solid var(--surface);
+  box-shadow:0 0 0 2px var(--accent),0 6px 18px rgba(0,0,0,.3);
+  transition:transform .25s,box-shadow .25s;
+}
+.Profile .profile-img:hover,
+.Profile .team-member:hover .profile-img{
+  transform:scale(1.07);
+  box-shadow:0 0 0 3px var(--accent),0 0 22px rgba(30,94,255,.65);
+}
+.Profile a.visit-profile{
+  display:inline-block;margin-top:4px;padding:7px 18px;
+  border:1px solid var(--line);border-radius:99px;font-size:.85rem;
+  color:var(--text);transition:border-color .2s,transform .2s,color .2s;
+}
+.Profile a.visit-profile:hover{
+  border-color:var(--accent);color:var(--link);
+  transform:translateY(-2px);text-decoration:none;
+}
 
 /* Rodapé */
 footer.footer{background:var(--navy);color:#b9c6e4;padding-block:36px;text-align:center;font-size:.9rem}
@@ -263,21 +288,116 @@ footer.footer .Attribution svg{width:18px;height:18px;vertical-align:middle}
 ]]></b:skin>
 
   <b:template-skin><![CDATA[
-    body#layout .topbar{position:static;padding:8px}
-    body#layout .wrap{width:auto;margin:0}
-    body#layout .topbar__row{display:block;min-height:0}
-    body#layout .branding{display:block}
-    body#layout .logo{display:block}
-    body#layout .nav{display:block}
-    body#layout .nav ul{display:block}
-    body#layout .layout{display:flex;align-items:flex-start;gap:16px;padding:8px}
-    body#layout main{width:65%}
-    body#layout .sidebar{display:block;width:35%}
-    body#layout .sidebar .section{display:block}
-    body#layout footer.footer{padding:8px}
-    body#layout .footer-cols{display:flex;gap:8px;margin:0}
-    body#layout .footer-cols .section{display:block;flex:1}
-    body#layout .to-top,body#layout .menu-btn,body#layout .progress,body#layout .icon-btn,body#layout .sr{display:none}
+    /*
+      Layout editor = site:
+      - Cabeçalho: linha (flex) — já ok
+      - Meio: ANTES / POSTAGENS / DEPOIS empilhados à esquerda; sidebar à direita
+      - Rodapé: logo → texto → menu empilhados; só rodape_1/2/3 lado a lado
+
+      NÃO usar flex-direction no <main>: se virar row, Antes|Posts|Depois
+      viram 3 colunas (bug do print). Padrão clássico Blogger: float + block.
+    */
+
+    /* Base: seções em bloco, sem float do Blogger */
+    body#layout .section{
+      float:none!important;clear:both!important;
+      display:block!important;width:100%!important;
+      box-sizing:border-box!important;min-height:64px;
+      margin-left:0!important;margin-right:0!important;
+    }
+
+    /* —— Cabeçalho (linha) —— */
+    body#layout .topbar{position:static;padding:8px;background:#071a3d;color:#fff}
+    body#layout .wrap{width:auto;max-width:100%;margin:0}
+    body#layout .topbar__row{
+      display:flex!important;flex-wrap:wrap;align-items:center;gap:12px;
+    }
+    body#layout .branding{
+      display:flex!important;align-items:center;gap:10px;flex:1 1 220px;min-width:0;
+    }
+    body#layout #logo_topo,body#layout #header,body#layout #search_top{
+      float:none!important;clear:none!important;width:auto!important;
+    }
+    body#layout #logo_topo{flex:0 0 auto;min-width:72px}
+    body#layout #header{flex:1 1 auto;min-width:120px}
+    body#layout .brand a{color:#fff;font-weight:800;text-transform:uppercase}
+    body#layout #search_top{flex:0 1 220px;min-width:140px}
+    body#layout #theme-btn{
+      display:inline-flex!important;opacity:.55;pointer-events:none;
+    }
+    body#layout .menu-btn,body#layout .to-top,body#layout .progress,body#layout .sr{display:none!important}
+    body#layout .nav{
+      display:block!important;width:100%!important;
+      border-top:1px solid rgba(255,255,255,.18);margin-top:4px;padding-top:4px;
+    }
+    body#layout #page_list_top{width:100%!important;clear:both!important}
+    body#layout .nav ul{display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0;list-style:none}
+    body#layout .nav a{color:#fff}
+
+    /* —— Faixa full width —— */
+    body#layout #destaque_topo{width:100%!important;clear:both!important}
+
+    /* —— Meio: 2 colunas (float clássico); dentro do main, pilha —— */
+    body#layout .layout{
+      display:block!important;width:100%!important;
+      overflow:hidden!important;clear:both!important;
+      float:none!important;padding:8px!important;
+      grid-template-columns:none!important;
+    }
+    body#layout main#conteudo,body#layout main{
+      display:block!important;float:left!important;
+      width:66%!important;clear:none!important;
+      margin:0!important;padding:0 8px 0 0!important;
+      box-sizing:border-box!important;
+    }
+    body#layout #antes_posts,
+    body#layout #page_body,
+    body#layout #depois_posts{
+      float:none!important;clear:both!important;
+      width:100%!important;display:block!important;
+    }
+    body#layout aside.sidebar,body#layout .sidebar{
+      display:block!important;float:right!important;
+      width:32%!important;clear:none!important;
+      margin:0!important;padding:0!important;
+      box-sizing:border-box!important;
+    }
+    body#layout #sidebar_bottom,body#layout .sidebar .section{
+      float:none!important;clear:both!important;width:100%!important;
+    }
+
+    /* —— Rodapé: full width abaixo; pilha; só .footer-cols em 3 colunas —— */
+    body#layout footer.footer,body#layout footer{
+      display:block!important;float:none!important;clear:both!important;
+      width:100%!important;overflow:hidden!important;
+      padding:12px 8px;text-align:center;
+    }
+    body#layout .footer-stack{
+      display:block!important;width:100%!important;
+      float:none!important;clear:both!important;overflow:hidden!important;
+    }
+    body#layout #logo_rodape,
+    body#layout #sobre_rodape,
+    body#layout .footer-menu,
+    body#layout #menu_rodape{
+      float:none!important;clear:both!important;
+      width:100%!important;display:block!important;
+    }
+    body#layout .footer-stack > strong{
+      display:block!important;width:100%!important;clear:both!important;
+      margin:8px 0;color:#fff;text-transform:uppercase;font-weight:800;
+    }
+    body#layout .footer-cols{
+      display:block!important;width:100%!important;
+      overflow:hidden!important;clear:both!important;
+      float:none!important;margin-top:12px;
+    }
+    body#layout #rodape_1,body#layout #rodape_2,body#layout #rodape_3{
+      float:left!important;clear:none!important;
+      width:32%!important;margin:0 1% 0 0!important;
+      display:block!important;
+    }
+    body#layout #rodape_3{margin-right:0!important}
   ]]></b:template-skin>
 </head>
 
@@ -1154,9 +1274,10 @@ footer.footer .Attribution svg{width:18px;height:18px;vertical-align:middle}
   </ul>
 </b:includable>
           <b:includable id='teamProfileLink'>
-  <a class='profile-link g-profile' expr:href='data:userUrl' rel='nofollow'>
-    <b:include name='profileImage'/>
-    <span class='profile-name'><data:display-name/></span>
+  <b:include name='profileImage'/>
+  <span class='profile-name'><data:display-name/></span>
+  <a class='visit-profile' expr:href='data:userUrl' rel='nofollow'>
+    <data:messages.viewMyCompleteProfile/>
   </a>
 </b:includable>
           <b:includable id='userLocation'>
@@ -1167,16 +1288,12 @@ footer.footer .Attribution svg{width:18px;height:18px;vertical-align:middle}
   <b:include name='userProfileInfo'/>
 </b:includable>
           <b:includable id='userProfileData'>
-  <dt class='profile-data'>
-    <a class='profile-link g-profile' expr:href='data:userUrl' rel='author nofollow'>
-      <data:displayname/>
-    </a>
+  <dt class='profile-data profile-name'>
+    <data:displayname/>
   </dt>
 </b:includable>
           <b:includable id='userProfileImage'>
-  <a expr:href='data:userUrl' rel='nofollow'>
-    <b:include name='profileImage'/>
-  </a>
+  <b:include name='profileImage'/>
 </b:includable>
           <b:includable id='userProfileInfo'>
   <div class='profile-info'>
@@ -1196,7 +1313,7 @@ footer.footer .Attribution svg{width:18px;height:18px;vertical-align:middle}
   </dd>
 </b:includable>
           <b:includable id='viewProfileLink'>
-  <a class='profile-link' expr:href='data:userUrl' rel='author nofollow'>
+  <a class='visit-profile' expr:href='data:userUrl' rel='author nofollow'>
     <data:messages.viewMyCompleteProfile/>
   </a>
 </b:includable>
@@ -1285,8 +1402,11 @@ footer.footer .Attribution svg{width:18px;height:18px;vertical-align:middle}
   </div>
 
   <footer class='footer'>
-    <div class='wrap'>
-      <b:section class='logo logo-bottom' id='logo_rodape' maxwidgets='1' name='Logo do rodapé' showaddelement='true'>
+    <!-- Ordem = site: logo → título → texto → menu; colunas opcionais no fim.
+         growth=vertical: widgets empilhados DENTRO da seção (docs oficiais).
+         footer-stack + template-skin: seções empilhadas no painel Layout. -->
+    <div class='wrap footer-stack'>
+      <b:section class='logo logo-bottom' growth='vertical' id='logo_rodape' maxwidgets='1' name='Logo do rodapé' showaddelement='true'>
         <b:widget id='Image2' locked='false' title='Central do Remo' type='Image' visible='true'>
           <b:widget-settings>
             <b:widget-setting name='displayUrl'>https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjlfCQ_BsZjjQkT3L-Nk2C-aDtgJtLjkByJAXKFabPJWpMNZgNc8QKbeZpKgoxOA9iTbq1RXEzEVd2QKlPjBYjJREL62VG8IV9d0ED08rkjWbO32NuuXFcDanXEx8YhNrRdBrpJ7Tg3dOIIsLBUN-27OBY5j0FlhZ2J27qA9VwngY4ZAL3FquyM4EuUHkI4/s1600/Clube_do_Remo.svg.webp</b:widget-setting>
@@ -1330,12 +1450,7 @@ footer.footer .Attribution svg{width:18px;height:18px;vertical-align:middle}
         </b:widget>
       </b:section>
       <strong><data:blog.title/></strong>
-      <div class='footer-cols'>
-        <b:section class='area' id='rodape_1' name='Rodapé - coluna 1' showaddelement='true'/>
-        <b:section class='area' id='rodape_2' name='Rodapé - coluna 2' showaddelement='true'/>
-        <b:section class='area' id='rodape_3' name='Rodapé - coluna 3' showaddelement='true'/>
-      </div>
-      <b:section id='sobre_rodape' name='Texto do rodapé' showaddelement='true'>
+      <b:section growth='vertical' id='sobre_rodape' maxwidgets='1' name='Texto do rodapé' showaddelement='true'>
         <b:widget id='Text1' locked='false' title='' type='Text' visible='true'>
           <b:widget-settings>
             <b:widget-setting name='content'>Notícias e opinião sobre o Clube do Remo. Blog independente, feito por torcedor.</b:widget-setting>
@@ -1349,7 +1464,7 @@ footer.footer .Attribution svg{width:18px;height:18px;vertical-align:middle}
         </b:widget>
       </b:section>
       <nav aria-label='Menu do rodapé' class='footer-menu'>
-        <b:section id='menu_rodape' name='Menu do rodapé' showaddelement='true'>
+        <b:section growth='vertical' id='menu_rodape' maxwidgets='1' name='Menu do rodapé' showaddelement='true'>
           <b:widget id='LinkList1' locked='false' title='' type='LinkList' version='2' visible='true'>
             <b:widget-settings>
               <b:widget-setting name='sorting'>NONE</b:widget-setting>
@@ -1379,6 +1494,11 @@ footer.footer .Attribution svg{width:18px;height:18px;vertical-align:middle}
           </b:widget>
         </b:section>
       </nav>
+      <div class='footer-cols'>
+        <b:section class='area' growth='vertical' id='rodape_1' name='Rodapé - coluna 1' showaddelement='true'/>
+        <b:section class='area' growth='vertical' id='rodape_2' name='Rodapé - coluna 2' showaddelement='true'/>
+        <b:section class='area' growth='vertical' id='rodape_3' name='Rodapé - coluna 3' showaddelement='true'/>
+      </div>
     </div>
   </footer>
 
