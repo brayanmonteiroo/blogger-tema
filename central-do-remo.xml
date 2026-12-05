@@ -212,10 +212,10 @@ html[data-theme=dark] #comment-editor{filter:invert(1) hue-rotate(180deg);mix-bl
 .sidebar summary{cursor:pointer;list-style:none}
 .sidebar summary svg{display:none}
 .sidebar ul{list-style:none;margin:0;padding:0}
-.popular li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.popular li{padding:10px 0;border-top:1px solid var(--line)}
 .popular li:first-child{border:0;padding-top:0}
+.popular a{display:flex;gap:12px;align-items:center;color:var(--title);font-weight:600;font-size:.84rem;line-height:1.35}
 .popular img{width:72px;height:72px;flex:none;object-fit:cover;border-radius:10px}
-.popular a{color:var(--title);font-weight:600;font-size:.84rem;line-height:1.35}
 .Label ul{display:flex;flex-wrap:wrap;gap:8px}
 .Label .label-count{margin-left:4px}
 .BlogArchive li{padding:5px 0;list-style:none}
@@ -488,8 +488,8 @@ html[data-theme=dark] .Label li a:hover{background:var(--accent)}
 </b:includable>
             <b:includable id='content'>
   <div class='widget-content'>
-    <b:tag cond='data:link' expr:href='data:link' name='a'>
-      <img expr:alt='data:title' expr:height='data:height' expr:id='data:widget.instanceId + &quot;_img&quot;' expr:src='data:sourceUrl' expr:width='data:width'>
+    <b:tag aria-label='Central do Remo — página inicial' cond='data:link' expr:href='data:link' name='a'>
+      <img alt='' expr:height='data:height' expr:id='data:widget.instanceId + &quot;_img&quot;' expr:src='data:sourceUrl' expr:width='data:width'>
         <b:attr cond='data:sourceSet' expr:value='data:sourceSet' name='srcset'/>
         <b:attr cond='data:sourceSet' name='sizes' value='auto, 100vw'/>
         <b:attr cond='data:sourceSet' name='loading' value='lazy'/>
@@ -788,7 +788,7 @@ html[data-theme=dark] .Label li a:hover{background:var(--accent)}
               </b:if>
               <b:if cond='data:view.isPost and data:post.featuredImage'>
                 <figure class='article__hero'>
-                  <img decoding='async' expr:alt='data:post.title.escaped' expr:src='resizeImage(data:post.featuredImage, 1200, &quot;16:9&quot;)' expr:srcset='resizeImage(data:post.featuredImage, 640, &quot;16:9&quot;) + &quot; 640w, &quot; + resizeImage(data:post.featuredImage, 960, &quot;16:9&quot;) + &quot; 960w, &quot; + resizeImage(data:post.featuredImage, 1200, &quot;16:9&quot;) + &quot; 1200w, &quot; + resizeImage(data:post.featuredImage, 1600, &quot;16:9&quot;) + &quot; 1600w&quot;' fetchpriority='high' height='675' sizes='(max-width: 960px) 100vw, 830px' width='1200'/>
+                  <img alt='' decoding='async' expr:src='resizeImage(data:post.featuredImage, 1200, &quot;16:9&quot;)' expr:srcset='resizeImage(data:post.featuredImage, 640, &quot;16:9&quot;) + &quot; 640w, &quot; + resizeImage(data:post.featuredImage, 960, &quot;16:9&quot;) + &quot; 960w, &quot; + resizeImage(data:post.featuredImage, 1200, &quot;16:9&quot;) + &quot; 1200w, &quot; + resizeImage(data:post.featuredImage, 1600, &quot;16:9&quot;) + &quot; 1600w&quot;' fetchpriority='high' height='675' sizes='(max-width: 960px) 100vw, 830px' width='1200'/>
                 </figure>
               </b:if>
               <div class='post-body entry-content' expr:id='&quot;post-body-&quot; + data:post.id'>
@@ -807,7 +807,7 @@ html[data-theme=dark] .Label li a:hover{background:var(--accent)}
                   <div class='share' expr:data-title='data:post.title' expr:data-url='data:post.url' id='share'>
                     <strong>Compartilhe:</strong>
                     <a aria-label='Compartilhar no WhatsApp' data-share='whatsapp' href='#' rel='noopener' target='_blank'><svg aria-hidden='true' class='ico' focusable='false' viewBox='0 0 448 512'><path d='M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z'/></svg><span>WhatsApp</span></a>
-                    <a aria-label='Compartilhar no X' data-share='x' href='#' rel='noopener' target='_blank' title='X'><svg aria-hidden='true' class='ico' focusable='false' viewBox='0 0 512 512'><path d='M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z'/></svg></a>
+                    <a aria-label='Compartilhar no X' data-share='x' href='#' rel='noopener' target='_blank'><svg aria-hidden='true' class='ico' focusable='false' viewBox='0 0 512 512'><path d='M389.2 48h70.6L305.6 224.2 487 464H345L233.7 318.6 106.5 464H35.8L200.7 275.5 26.8 48H172.4L272.9 180.9 389.2 48zM364.4 421.8h39.1L151.1 88h-42L364.4 421.8z'/></svg><span class='sr'>X</span></a>
                     <a aria-label='Compartilhar no Facebook' data-share='facebook' href='#' rel='noopener' target='_blank'><svg aria-hidden='true' class='ico' focusable='false' viewBox='0 0 320 512'><path d='M80 299.3V512H196V299.3h86.5l18-97.8H196V166.9c0-51.7 20.3-71.5 72.7-71.5c16.3 0 29.4 .4 37 1.2V7.9C291.4 4 256.4 0 236.2 0C129.3 0 80 50.5 80 159.4v42.1H14v97.8H80z'/></svg><span>Facebook</span></a>
                     <button id='copy-btn' type='button'><svg aria-hidden='true' class='ico ico-link' focusable='false' viewBox='0 0 640 512'><path d='M579.8 267.7c56.5-56.5 56.5-148 0-204.5c-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6c31.5 31.5 31.5 82.5 0 114L422.3 334.8c-31.5 31.5-82.5 31.5-114 0c-27.9-27.9-31.5-71.8-8.6-103.8l1.1-1.6c10.3-14.4 6.9-34.4-7.4-44.6s-34.4-6.9-44.6 7.4l-1.1 1.6C206.5 251.2 213 330 263 380c56.5 56.5 148 56.5 204.5 0L579.8 267.7zM60.2 244.3c-56.5 56.5-56.5 148 0 204.5c50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5L217.7 177.2c31.5-31.5 82.5-31.5 114 0c27.9 27.9 31.5 71.8 8.6 103.9l-1.1 1.6c-10.3 14.4-6.9 34.4 7.4 44.6s34.4 6.9 44.6-7.4l1.1-1.6C433.5 260.8 427 182 377 132c-56.5-56.5-148-56.5-204.5 0L60.2 244.3z'/></svg><svg aria-hidden='true' class='ico ico-check' focusable='false' viewBox='0 0 448 512'><path d='M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z'/></svg><span>Copiar link</span></button>
                   </div>
@@ -815,25 +815,19 @@ html[data-theme=dark] .Label li a:hover{background:var(--accent)}
                 <!-- Ordem: corpo → share → autor → nav → relacionadas → comentários -->
                 <aside class='author-card'>
                   <b:if cond='data:post.author.authorPhoto.image'>
-                    <img class='author-card__photo' expr:alt='data:post.author.name' expr:src='data:post.author.authorPhoto.image' height='88' width='88'/>
+                    <img alt='' class='author-card__photo' expr:src='data:post.author.authorPhoto.image' height='88' width='88'/>
                   <b:elseif cond='data:post.author.authorPhoto.url'/>
-                    <img class='author-card__photo' expr:alt='data:post.author.name' expr:src='data:post.author.authorPhoto.url' height='88' width='88'/>
+                    <img alt='' class='author-card__photo' expr:src='data:post.author.authorPhoto.url' height='88' width='88'/>
                   <b:else/>
                     <div aria-hidden='true' class='author-card__photo author-card__photo--empty'/>
                   </b:if>
                   <div class='author-card__body'>
-                    <h2 class='author-card__name'>
-                      <b:if cond='data:post.author.profileUrl'>
-                        <a expr:href='data:post.author.profileUrl' rel='author'><data:post.author.name/></a>
-                      <b:else/>
-                        <data:post.author.name/>
-                      </b:if>
-                    </h2>
+                    <h2 class='author-card__name'><data:post.author.name/></h2>
                     <b:if cond='data:post.author.aboutMe'>
                       <p class='author-card__about'><data:post.author.aboutMe/></p>
                     </b:if>
                     <b:if cond='data:post.author.profileUrl'>
-                      <a class='author-card__link' expr:href='data:post.author.profileUrl' rel='author'>Ver perfil</a>
+                      <a class='author-card__link' expr:href='data:post.author.profileUrl' rel='author'>Ver perfil de <data:post.author.name/></a>
                     </b:if>
                   </div>
                 </aside>
@@ -878,7 +872,7 @@ html[data-theme=dark] .Label li a:hover{background:var(--accent)}
               <b:class cond='data:view.isHomepage and data:i == 0' name='card--hero'/>
               <a aria-hidden='true' class='card__media' expr:href='data:post.url' tabindex='-1'>
                 <b:if cond='data:post.featuredImage'>
-                  <img decoding='async' expr:alt='data:post.title.escaped' expr:fetchpriority='data:i == 0 ? &quot;high&quot; : &quot;auto&quot;' expr:loading='data:i == 0 ? &quot;eager&quot; : &quot;lazy&quot;' expr:sizes='data:view.isHomepage and data:i == 0 ? &quot;(max-width: 960px) 100vw, 830px&quot; : &quot;(max-width: 680px) 100vw, 410px&quot;' expr:src='resizeImage(data:post.featuredImage, 800, &quot;16:9&quot;)' expr:srcset='resizeImage(data:post.featuredImage, 400, &quot;16:9&quot;) + &quot; 400w, &quot; + resizeImage(data:post.featuredImage, 800, &quot;16:9&quot;) + &quot; 800w, &quot; + resizeImage(data:post.featuredImage, 1200, &quot;16:9&quot;) + &quot; 1200w, &quot; + resizeImage(data:post.featuredImage, 1600, &quot;16:9&quot;) + &quot; 1600w&quot;' height='450' width='800'/>
+                  <img alt='' decoding='async' expr:fetchpriority='data:i == 0 ? &quot;high&quot; : &quot;auto&quot;' expr:loading='data:i == 0 ? &quot;eager&quot; : &quot;lazy&quot;' expr:sizes='data:view.isHomepage and data:i == 0 ? &quot;(max-width: 960px) 100vw, 830px&quot; : &quot;(max-width: 680px) 100vw, 410px&quot;' expr:src='resizeImage(data:post.featuredImage, 800, &quot;16:9&quot;)' expr:srcset='resizeImage(data:post.featuredImage, 400, &quot;16:9&quot;) + &quot; 400w, &quot; + resizeImage(data:post.featuredImage, 800, &quot;16:9&quot;) + &quot; 800w, &quot; + resizeImage(data:post.featuredImage, 1200, &quot;16:9&quot;) + &quot; 1200w, &quot; + resizeImage(data:post.featuredImage, 1600, &quot;16:9&quot;) + &quot; 1600w&quot;' height='450' width='800'/>
                 </b:if>
               </a>
               <div class='card__body'>
@@ -1316,10 +1310,12 @@ html[data-theme=dark] .Label li a:hover{background:var(--accent)}
             <ul class='popular'>
               <b:loop values='data:posts' var='post'>
                 <li>
-                  <b:if cond='data:post.featuredImage'>
-                    <img expr:alt='data:post.title.escaped' expr:src='resizeImage(data:post.featuredImage, 144, &quot;1:1&quot;)' height='72' loading='lazy' width='72'/>
-                  </b:if>
-                  <a expr:href='data:post.url'><data:post.title/></a>
+                  <a expr:href='data:post.url'>
+                    <b:if cond='data:post.featuredImage'>
+                      <img alt='' expr:src='resizeImage(data:post.featuredImage, 144, &quot;1:1&quot;)' height='72' loading='lazy' width='72'/>
+                    </b:if>
+                    <span><data:post.title/></span>
+                  </a>
                 </li>
               </b:loop>
             </ul>
@@ -1572,8 +1568,8 @@ html[data-theme=dark] .Label li a:hover{background:var(--accent)}
 </b:includable>
           <b:includable id='content'>
   <div class='widget-content'>
-    <b:tag cond='data:link' expr:href='data:link' name='a'>
-      <img expr:alt='data:title' expr:height='data:height' expr:id='data:widget.instanceId + &quot;_img&quot;' expr:src='data:sourceUrl' expr:width='data:width'>
+    <b:tag aria-label='Central do Remo — página inicial' cond='data:link' expr:href='data:link' name='a'>
+      <img alt='' expr:height='data:height' expr:id='data:widget.instanceId + &quot;_img&quot;' expr:src='data:sourceUrl' expr:width='data:width'>
         <b:attr cond='data:sourceSet' expr:value='data:sourceSet' name='srcset'/>
         <b:attr cond='data:sourceSet' name='sizes' value='auto, 100vw'/>
         <b:attr cond='data:sourceSet' name='loading' value='lazy'/>

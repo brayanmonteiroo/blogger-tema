@@ -92,7 +92,7 @@ Categoria → título → snippet → **autor · data** (sempre, se houver dados
 - Sem destaque: fallback = `displayUrl` do Image1 (logo) + `twitter:card=summary`
 - Se trocar a logo no Layout, atualizar também a URL hardcoded do fallback OG no `<head>`
 - `h1.sr` só na capa; Header `title` **não** usa `h1`
-- Cards / Mais lidas: `alt` = título; width/height; srcset nos cards
+- Cards / hero / Mais lidas / logos: `alt=""` quando o nome já está no link/`h1` adjacente (evita alt redundante no Lighthouse)
 - Fontes: só Inter; preload + `media=print`/`onload` + noscript; pesos 400/600/700/800
 - Iframes de comentário do tema: `title` acessível
 - Manter `all-head-content`; Facebook Debugger na **matéria**
