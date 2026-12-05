@@ -47,8 +47,11 @@ Para **como** o Blogger trata seções/Layout/widgets, a fonte da verdade contin
 
 - **Sem** “Tecnologia do Blogger” / Attribution
 - Texto: gadget Text (“Notícias e opinião…”)
-- Menu: LinkList com Sobre, Política de Privacidade, Política de Cookies  
-  URLs: `/p/sobre.html`, `/p/politica-de-privacidade.html`, `/p/politica-de-cookies.html`
+- Menu: LinkList — Sobre, Privacidade, Cookies, **Feed** (Atom), **Sitemap**
+  - Páginas: `/p/sobre.html`, `/p/politica-de-privacidade.html`, `/p/politica-de-cookies.html`
+  - Feed Atom ([doc Google](https://support.google.com/blogger/answer/97933)): `/feeds/posts/default` (RSS: `?alt=rss`)
+  - Sitemap: `/sitemap.xml` (o Blogger **já gera**; só linkar — enviar no Search Console se quiser)
+  - Feed precisa estar ligado em Configurações → Feed de site (não “Nenhum”)
 
 ## Sidebar
 

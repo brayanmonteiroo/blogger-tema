@@ -89,7 +89,7 @@ for img in Image1 Image2; do
 done
 
 # Menu do rodapé: três links legais
-for needle in 'politica-de-privacidade' 'politica-de-cookies' '/p/sobre'; do
+for needle in 'politica-de-privacidade' 'politica-de-cookies' '/p/sobre' 'feeds/posts/default' 'sitemap.xml'; do
   if grep -q "$needle" "$XML"; then
     ok "menu rodapé: $needle"
   else

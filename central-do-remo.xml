@@ -1612,17 +1612,27 @@ html[data-theme=dark] .Label li a:hover{background:var(--accent)}
           <b:widget id='LinkList1' locked='false' title='' type='LinkList' version='2' visible='true'>
             <b:widget-settings>
               <b:widget-setting name='sorting'>NONE</b:widget-setting>
+              <b:widget-setting name='text-0'>Sobre</b:widget-setting>
+              <b:widget-setting name='link-0'>https://centralremo.blogspot.com/p/sobre.html</b:widget-setting>
               <b:widget-setting name='text-1'>Política de Privacidade</b:widget-setting>
               <b:widget-setting name='link-1'>https://centralremo.blogspot.com/p/politica-de-privacidade.html</b:widget-setting>
-              <b:widget-setting name='text-0'>Sobre</b:widget-setting>
-              <b:widget-setting name='link-2'>https://centralremo.blogspot.com/p/politica-de-cookies.html</b:widget-setting>
-              <b:widget-setting name='link-0'>https://centralremo.blogspot.com/p/sobre.html</b:widget-setting>
               <b:widget-setting name='text-2'>Política de Cookies</b:widget-setting>
+              <b:widget-setting name='link-2'>https://centralremo.blogspot.com/p/politica-de-cookies.html</b:widget-setting>
+              <b:widget-setting name='text-3'>Feed</b:widget-setting>
+              <b:widget-setting name='link-3'>https://centralremo.blogspot.com/feeds/posts/default</b:widget-setting>
+              <b:widget-setting name='text-4'>Sitemap</b:widget-setting>
+              <b:widget-setting name='link-4'>https://centralremo.blogspot.com/sitemap.xml</b:widget-setting>
             </b:widget-settings>
             <b:includable id='main'>
               <ul>
                 <b:loop values='data:links' var='link'>
-                  <li><a expr:href='data:link.target'><data:link.name/></a></li>
+                  <li>
+                    <b:if cond='data:link.target contains &quot;/feeds/posts&quot;'>
+                      <a expr:href='data:link.target' rel='alternate' type='application/atom+xml'><data:link.name/></a>
+                    <b:else/>
+                      <a expr:href='data:link.target'><data:link.name/></a>
+                    </b:if>
+                  </li>
                 </b:loop>
               </ul>
             </b:includable>
@@ -1630,7 +1640,13 @@ html[data-theme=dark] .Label li a:hover{background:var(--accent)}
  <div class='widget-content'>
    <ul>
      <b:loop values='data:links' var='link'>
-       <li><a expr:href='data:link.target'><data:link.name/></a></li>
+       <li>
+         <b:if cond='data:link.target contains &quot;/feeds/posts&quot;'>
+           <a expr:href='data:link.target' rel='alternate' type='application/atom+xml'><data:link.name/></a>
+         <b:else/>
+           <a expr:href='data:link.target'><data:link.name/></a>
+         </b:if>
+       </li>
      </b:loop>
    </ul>
  </div>
