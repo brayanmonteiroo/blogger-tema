@@ -98,6 +98,19 @@ Defaults no XML: autor/data/marcadores/share ligados (`showAuthor=true`).
 - Botão voltar ao topo: aparece após ~**200px** de scroll; também verifica na carga (página aberta no meio)
 - Hovers em links de arquivo, popular, labels, profile, botões
 
+## Analytics (Umami)
+
+- Script no **tema** (antes de `</body>`) — cobre **todas** as páginas que usam o tema (capa, post, marcador, estáticas, busca, arquivo). Não colocar no admin do Blogger.
+- `!data:view.isLayoutMode` — não dispara no editor Layout.
+- Instance: `https://umami.brayan.dev/script.js`
+- Atributos (doc oficial):
+  - `data-website-id` — site no Umami
+  - `data-performance='true'` — Core Web Vitals (aba Performance)
+  - `data-errors='true'` — erros JS / promises (aba Errors); requer Umami ≥ 3.5
+  - `data-domains` — só `centralremo.blogspot.com` (evita staging/outros hosts)
+  - `data-environment='production'`
+- Docs: https://docs.umami.is/docs/tracker-configuration · https://docs.umami.is/docs/performance · https://docs.umami.is/docs/error-tracking
+
 ## Aplicar mudanças sem perder Layout
 
 1. Só CSS → Personalizar → Adicionar CSS (quando possível)
