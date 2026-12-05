@@ -60,14 +60,15 @@ Antes de mudar estrutura de Layout: reler [reference-layout.md](reference-layout
 
 Fazer no XML o que o tema controla; o resto fica com o autor do blog.
 
-- **Heading**: um `h1` por página (capa: `h1.sr` com nome + assunto; matéria: título; marcador/busca/arquivo: contexto). Cards da capa em `h2`
-- **Open Graph / Twitter**: `og:*` + `twitter:title|description|card|image`; com destaque usar 1200×630; sem destaque, fallback da logo (`Image1` `displayUrl`)
-- **Blog (Layout)**: no markup de `artigo`/`cartao`, respeitar `data:this.showAuthor`, `showTimestamp`, `showLabels`, `showShareButtons`
-- **Imagens**: `resizeImage` + `srcset` (400/800/1200/1600); primeiro card `fetchpriority=high` / eager; demais lazy; `alt` = título; dimensões explícitas
-- **Fontes**: só pesos usados no CSS (Barlow 700/800, Inter 400/600/700)
-- **A11y**: skip link, `nav` no menu principal, textos `.sr` fiéis (sem keyword stuffing); Header sem `h1` (o `h1` fica no Blog)
-- **Dark mode / comentários**: não forçar fundo branco no editor de comentários; CSS de rodapé não pode vazar para `#comments`
-- Dados estruturados: preferir os nativos do Blogger (`all-head-content`); evitar JSON-LD duplicado
+- **Heading**: um `h1` por página (capa: `h1.sr`; matéria: título; filtros: contexto). Cards em `h2`
+- **Meta description**: sempre (`view.description` ou fallback) — não só na capa
+- **Open Graph / Twitter**: com destaque 1200×630; sem destaque, logo
+- **Blog (Layout)**: respeitar `data:this.showAuthor|showTimestamp|showLabels|showShareButtons`
+- **Imagens do tema**: `alt` real; `width`/`height`; cards com srcset; Mais lidas com alt=título
+- **Fontes**: só **Inter** (async: preload + `media=print` onload + noscript); pesos 400/600/700/800 — não misturar segunda família; tamanhos de título ~25% menores que com Barlow Condensed- **A11y**: skip link, `nav`, iframes de comentário com `title`; Profile `dl` só com `dt`/`dd`
+- **Dark mode / comentários**: não forçar branco no editor; CSS do rodapé não vaza para `#comments`
+- **PageSpeed**: não gastar ciclo tentando remover JS/TBT do Blogger/AdSense — ver [reference-central-remo.md](reference-central-remo.md)
+- Dados estruturados: nativos (`all-head-content`); evitar JSON-LD duplicado
 
 Decisões e armadilhas deste tema: [reference-central-remo.md](reference-central-remo.md)
 
@@ -83,7 +84,7 @@ Exit 0 obrigatório. O script valida seções/widgets críticos, `displayUrl` da
 
 ## Fora do escopo (não resolver na skill)
 
-Search Console, `robots.txt`, texto dos posts, meta descrição preenchida no editor, Visível para mecanismos de pesquisa — orientar o usuário em uma linha e seguir.
+Search Console, `robots.txt`, texto/alt das imagens **dentro** do post, CSP/HSTS do host, JS não usado do Blogger, Visível para mecanismos de pesquisa — uma linha ao usuário e seguir. Meta description **fallback** é do tema; descrição boa por post continua sendo do autor no painel.
 
 ## Checklist antes de entregar
 

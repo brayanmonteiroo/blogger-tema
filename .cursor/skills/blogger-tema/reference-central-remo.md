@@ -7,7 +7,7 @@ Para **como** o Blogger trata seções/Layout/widgets, a fonte da verdade contin
 ## Identidade visual
 
 - Cores: `--navy` (`#071a3d`), `--accent` (`#1e5eff`); variáveis no `b:skin` (grupo “Cores do Remo”)
-- Tipografia: Barlow Condensed (títulos) + Inter (corpo)
+- Tipografia: **só Inter** (400/600/700/800) — mesma URL no preload e no stylesheet; fallback `system-ui` (async mantido)
 - Tema claro/escuro: `data-theme` + `localStorage` chave `tema`
 - Controle `logoRadius` (grupo “Logos”): `0px` quadrada → `~16px` cantos → `100px` redonda (padrão)
 - Painel **Layout** (`b:template-skin`): cabeçalho em flex (linha); meio com **float clássico** (`main` 66% left, sidebar 32% right) e Antes/Posts/Depois em `display:block` 100% (nunca `flex` row no `<main>` — vira 3 colunas); rodapé `clear:both` empilhado; só `#rodape_1/2/3` com `float:left` lado a lado.
@@ -54,24 +54,29 @@ Para **como** o Blogger trata seções/Layout/widgets, a fonte da verdade contin
 - **Mais lidas** (`PopularPosts1`): `timeRange=LAST_WEEK`, miniaturas no markup do tema (`resizeImage` 144, 1:1). Ordem pode diferir do painel de estatísticas (períodos/atraso de recálculo)
 - **Marcadores** / **Arquivo**: hovers alinhados ao restante do tema
 - **Profile (Quem sou eu)**:
-  - Nome (`Equipe Central do Remo` / display name) = **texto**, não link
-  - Foto = sem `<a>` em volta
-  - **Um único link**: “Ver meu perfil completo” (`.visit-profile`, botão pill)
-  - Foto 96px, redonda, anel surface + accent (mesmo visual das logos)
+  - Nome = `<p class="profile-name">` **texto**, não link (fora do `<dl>`)
+  - `<dl>` só com pares `dt`/`dd` (Local / Sobre); link “Ver perfil” **fora** do `dl`
+  - Foto = sem `<a>`; anel accent; 96px
+  - **Um único link**: `.visit-profile`
 
 ## SEO e compartilhamento (só código)
 
-- Meta description reserva na capa se `!data:view.description`
+- `meta name="description"`: `data:view.description` **ou** fallback do blog (capa **e** matéria)
 - Open Graph + Twitter (`twitter:title|description|card|image`)
 - Com featured image: `og:image` / `twitter:image` 1200×630 + `summary_large_image`
 - Sem destaque: fallback = `displayUrl` do Image1 (logo) + `twitter:card=summary`
 - Se trocar a logo no Layout, atualizar também a URL hardcoded do fallback OG no `<head>`
-- `h1.sr` só na capa: “Central do Remo – notícias e opinião sobre o Clube do Remo”
-- Header `title` **não** usa `h1` (evita dois h1)
-- Cards: srcset 400–1600; alt = título; width/height para CLS
-- Fontes: Barlow 700/800 + Inter 400/600/700 apenas
-- Manter `all-head-content`; não duplicar structured data nativo sem necessidade
-- Facebook: testar link da **matéria** no Sharing Debugger; scrape again por cache
+- `h1.sr` só na capa; Header `title` **não** usa `h1`
+- Cards / Mais lidas: `alt` = título; width/height; srcset nos cards
+- Fontes: só Inter; preload + `media=print`/`onload` + noscript; pesos 400/600/700/800
+- Iframes de comentário do tema: `title` acessível
+- Manter `all-head-content`; Facebook Debugger na **matéria**
+
+## PageSpeed: tema vs plataforma
+
+**Corrigível no tema:** meta description, alts/dims/titles do markup nosso, fontes async, CLS das imagens do tema, anel/a11y Profile.
+
+**Não corrigível no tema (Blogger/terceiros):** JS não usado ~centenas de KiB, TBT/long tasks, AdSense/comentários Google, cache de terceiros, CSP/HSTS/COOP, alt/compressão de imagens **dentro** de `data:post.body`.
 
 ## Opções do gadget Blog (Layout)
 

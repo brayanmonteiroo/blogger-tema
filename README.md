@@ -32,7 +32,7 @@ Se o Blogger avisar remoção de gadgets (ex.: Attribution), confirme só o que 
 - Seções com “Adicionar gadget” (menu, faixa, antes/depois dos posts, sidebar, rodapé)
 - Logos do topo e do rodapé via gadgets Imagem no Layout
 - Open Graph + Twitter Cards (imagem de destaque ou fallback da logo na capa)
-- Imagens responsivas nos cards, `h1` na capa (oculto visualmente), menu acessível
+- Tipografia só Inter (async); imagens responsivas nos cards; `h1` na capa (sr); menu acessível
 - Opções do gadget Postagens (autor, data, marcadores, compartilhar) respeitadas no markup
 - Dark mode (incluindo ajuste da caixa de comentários do Google)
 - Menu do rodapé (Sobre, Privacidade, Cookies) editável no Layout — sem “Tecnologia do Blogger”
@@ -50,7 +50,7 @@ Ao trabalhar neste repo, a skill `blogger-tema` orienta o agente a seguir a docu
 ### 2026-12-05
 
 - Gate `scripts/check-theme.sh` (logos `displayUrl`, seções, Attribution)
-- Fontes Google: só pesos usados (Barlow 700/800, Inter 400/600/700)
+- Tipografia: só Inter (async); meta description em todas as views
 - Twitter Cards + `og:image` fallback (logo) quando não há destaque
 - Markup do Blog respeita `showAuthor` / `showTimestamp` / `showLabels` / `showShareButtons`
 - Header sem `h1` duplicado no includable `title`
