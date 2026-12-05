@@ -40,13 +40,24 @@ for id in logo_topo logo_rodape header page_body menu_rodape sidebar_bottom; do
 done
 
 # Widgets críticos
-for wid in Image1 Image2 Header1 Blog1 LinkList1 PopularPosts1 Profile1 Text1; do
+for wid in Image1 Image2 Header1 Blog1 LinkList1 PopularPosts1 Text1; do
   if grep -q "id='$wid'" "$XML"; then
     ok "widget $wid"
   else
     bad "widget $wid ausente"
   fi
 done
+
+# Profile opcional (pode estar hidden; autor vive no card da matéria)
+if grep -q "id='Profile1'" "$XML"; then
+  ok "widget Profile1 (opcional / pode estar oculto)"
+fi
+
+if grep -q "id='apos_materia'" "$XML"; then
+  ok "seção #apos_materia"
+else
+  bad "seção #apos_materia ausente"
+fi
 
 # Logos: displayUrl não vazio (bloco Image1 / Image2)
 extract_display_url() {

@@ -42,7 +42,8 @@ Ao editar o XML, **não remover nem esvaziar**:
 
 - `Image1` em `#logo_topo` e `Image2` em `#logo_rodape` (`displayUrl`, link, shrinkToFit)
 - `LinkList1` em `#menu_rodape` (Sobre, Privacidade, Cookies)
-- `Header1`, `Blog1`, `PopularPosts1`, `Profile1`, `Text1` e demais widgets já configurados
+- `Header1`, `Blog1`, `PopularPosts1`, `Text1` e demais widgets já configurados
+- `Profile1` pode ficar `visible=false` (autor vai no card da matéria)
 
 ## Layout (resumo; doc Google manda)
 
@@ -64,8 +65,10 @@ Fazer no XML o que o tema controla; o resto fica com o autor do blog.
 - **Meta description**: sempre (`view.description` ou fallback) — não só na capa
 - **Open Graph / Twitter**: com destaque 1200×630; sem destaque, logo
 - **Blog (Layout)**: respeitar `data:this.showAuthor|showTimestamp|showLabels|showShareButtons`
+- **Matéria**: meta (sem resumo) → destaque → corpo → share → prev/next → relacionadas 2×2 → **card do autor**; seções Layout `antes_posts`/`depois_posts` (home) e `apos_materia` (post)
 - **Imagens do tema**: `alt` real; `width`/`height`; cards com srcset; Mais lidas com alt=título
-- **Fontes**: só **Inter** (async: preload + `media=print` onload + noscript); pesos 400/600/700/800 — não misturar segunda família; tamanhos de título ~25% menores que com Barlow Condensed- **A11y**: skip link, `nav`, iframes de comentário com `title`; Profile `dl` só com `dt`/`dd`
+- **Fontes**: só **Inter** (async: preload + `media=print` onload + noscript); pesos 400/600/700/800 — não misturar segunda família; tamanhos de título ~25% menores que com Barlow Condensed
+- **A11y**: skip link, `nav`, iframes de comentário com `title`; Profile `dl` só com `dt`/`dd`
 - **Dark mode / comentários**: não forçar branco no editor; CSS do rodapé não vaza para `#comments`
 - **PageSpeed**: não gastar ciclo tentando remover JS/TBT do Blogger/AdSense — ver [reference-central-remo.md](reference-central-remo.md)
 - Dados estruturados: nativos (`all-head-content`); evitar JSON-LD duplicado

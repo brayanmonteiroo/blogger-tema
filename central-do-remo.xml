@@ -67,7 +67,7 @@
 </Group>
 */
 :root{--logo-radius:$(logoRadius);--navy:$(navy);--accent:$(accent);--bg:#f3f5f9;--surface:#fff;--text:#2b3445;--title:#0b1530;--muted:#667089;--line:#e2e7f0;--link:$(accent);--radius:16px;--shadow:0 1px 3px rgba(7,26,61,.07),0 8px 24px rgba(7,26,61,.05);--font:Inter,system-ui,sans-serif;--display:Inter,system-ui,sans-serif}
-html[data-theme=dark]{--bg:#070d1c;--surface:#0f1930;--text:#c9d2e6;--title:#fff;--muted:#8f9bb8;--line:#1f2c4a;--link:#7fa6ff;--shadow:none}
+html[data-theme=dark]{--bg:#070d1c;--surface:#0f1930;--text:#d5dceb;--title:#fff;--muted:#9aa6c2;--line:#243552;--accent:#4d8dff;--link:#8eb6ff;--shadow:none}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 var(--font);overflow-wrap:break-word}
@@ -83,7 +83,7 @@ img{max-width:100%;height:auto}
 .topbar{position:sticky;top:0;z-index:50;background:var(--navy);color:#fff;box-shadow:0 2px 16px rgba(0,0,0,.22)}
 .topbar__row{display:flex;align-items:center;gap:16px;min-height:72px}
 .brand{flex:1;min-width:0}
-.brand a{display:inline-block;color:#fff;font:800 clamp(1.2rem,3vw,1.65rem)/1.1 var(--display);text-transform:uppercase;letter-spacing:-.01em}
+.brand a{display:inline-block;color:#fff;font:800 clamp(1.05rem,2.4vw,1.35rem)/1.15 var(--display);text-transform:uppercase;letter-spacing:-.01em}
 .brand img{display:block;max-height:52px;width:auto}
 .search form{display:flex;background:rgba(255,255,255,.1);border-radius:99px;padding:4px 4px 4px 16px}
 .search input{width:200px;min-width:0;background:none;border:0;color:#fff;font:inherit;font-size:.9rem;outline:0}
@@ -114,6 +114,9 @@ img{max-width:100%;height:auto}
 .card h2 a{color:var(--title)}
 .card h2 a:hover{color:var(--link)}
 .card p{margin:0;font-size:.9rem;color:var(--muted)}
+.card__meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:auto;padding-top:4px;font-size:.8rem;color:var(--muted)}
+.card__meta-author{font-weight:600;color:var(--text)}
+.card__meta-sep{opacity:.45}
 .meta{margin-top:auto;font-size:.8rem;color:var(--muted)}
 .card--hero{grid-column:1/-1;position:relative;min-height:440px;justify-content:flex-end;background:var(--navy)}
 .card--hero .card__media{position:absolute;inset:0;aspect-ratio:auto}
@@ -121,7 +124,8 @@ img{max-width:100%;height:auto}
 .card--hero a{pointer-events:auto}
 .card--hero h2{font-size:clamp(1.35rem,3vw,2rem);line-height:1.15}
 .card--hero h2 a,.card--hero h2 a:hover{color:#fff}
-.card--hero p,.card--hero .meta{color:#d5ddf0}
+.card--hero p,.card--hero .meta,.card--hero .card__meta{color:#d5ddf0}
+.card--hero .card__meta-author{color:#fff}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:32px}
 .btn{display:inline-block;padding:11px 22px;border-radius:99px;background:var(--accent);color:#fff;font-weight:600;font-size:.9rem}
 .pager .older{margin-left:auto}
@@ -130,7 +134,38 @@ img{max-width:100%;height:auto}
 /* Artigo */
 .article{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(20px,5vw,48px)}
 .article h1{margin:14px 0 10px;font:800 clamp(1.55rem,3.5vw,2.25rem)/1.15 var(--display);color:var(--title)}
-.article .meta{margin:0;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.article__meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 4px;padding:12px 0 16px;border-bottom:1px solid var(--line);font-size:.88rem;color:var(--muted);line-height:1.45}
+.article__meta-item:empty{display:none}
+.article__meta-item{display:inline-flex;align-items:center}
+.article__meta-cats{display:inline-flex;flex-wrap:wrap;gap:6px}
+.article__meta-cats a{padding:2px 10px;border:1px solid var(--line);border-radius:99px;font-size:.78rem;color:var(--text)}
+.article__meta-cats a:hover{border-color:var(--accent);color:var(--link)}
+.article__hero{margin:20px 0 0;border-radius:12px;overflow:hidden}
+.article__hero img{display:block;width:100%;height:auto}
+/* Destaque no tema: esconde a mesma img no início do corpo (evita duplicar) */
+.article:has(.article__hero) .post-body > .separator:first-child,
+.article:has(.article__hero) .post-body > div.separator:first-of-type,
+.article:has(.article__hero) .post-body > a:first-child:has(img),
+.article:has(.article__hero) .post-body > img:first-child{display:none!important}
+.post-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.post-nav__link{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;color:var(--title);min-height:72px;justify-content:center;transition:border-color .2s,color .2s;position:relative}
+.post-nav__link:hover{border-color:var(--accent);color:var(--link)}
+.post-nav__link--empty{visibility:hidden;pointer-events:none;border:0;padding:0;min-height:0}
+.post-nav__prev{padding-left:44px}
+.post-nav__next{text-align:right;padding-right:44px;align-items:flex-end}
+.post-nav__ico{position:absolute;top:50%;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transform:translateY(-50%);pointer-events:none}
+.post-nav__prev .post-nav__ico{left:14px}
+.post-nav__next .post-nav__ico{right:14px}
+.post-nav__dir{font:700 .82rem var(--display);text-transform:uppercase;letter-spacing:.04em}
+.post-nav__hint{font-size:.85rem;color:var(--muted)}
+.related{margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+.related h2{margin:0 0 6px;font:700 1.05rem var(--display);text-transform:uppercase;letter-spacing:.03em;color:var(--title);border-left:4px solid var(--accent);padding-left:10px}
+.related__cat{margin:0 0 16px;font-size:.88rem;color:var(--muted)}
+.related__list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.related__item a{display:flex;flex-direction:column;gap:10px;color:var(--title);height:100%}
+.related__item a:hover{color:var(--link)}
+.related__thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--line)}
+.related__title{font-weight:600;font-size:.92rem;line-height:1.35}
 .post-body{margin-top:28px;font-size:1.05rem;line-height:1.75}
 .post-body img{border-radius:10px;height:auto}
 .post-body iframe,.post-body video,.post-body table{max-width:100%}
@@ -230,6 +265,9 @@ html[data-theme=dark] #comment-editor{filter:invert(1) hue-rotate(180deg);mix-bl
 .area-top .widget{margin-top:24px}
 .area-before .widget{margin-bottom:24px}
 .area-after .widget{margin-top:24px}
+/* Seções extras: capa vs artigo (no Layout editor ficam todas visíveis) */
+body.post-view .home-only{display:none!important}
+body:not(.post-view) .post-only{display:none!important}
 .footer-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-block:20px;text-align:left}
 .footer-cols .section:not(:has(.widget)){display:none}
 footer.footer .area a{color:var(--link)}
@@ -243,36 +281,41 @@ footer.footer .area a{color:var(--link)}
 .btn,.share a,.share button,.search button{transition:filter .2s,transform .2s}
 .btn:hover,.share a:hover,.share button:hover,.search button:hover{filter:brightness(1.15);transform:translateY(-2px)}
 
-/* Quem sou eu: nome em texto; só “Ver meu perfil” é link */
-.Profile .individual,.Profile .team-member{text-align:center}
-.Profile .profile-name{display:block;margin:0 0 8px;font:700 1rem/1.3 var(--font);color:var(--title)}
-.Profile .profile-img{
-  width:96px;height:96px;object-fit:cover;border-radius:50%;
-  margin:4px auto 12px;display:block;float:none;
-  border:3px solid var(--surface);
-  box-shadow:0 0 0 2px var(--accent),0 6px 18px rgba(0,0,0,.3);
-  transition:transform .25s,box-shadow .25s;
+/* Card do autor (matéria) — substitui Quem sou eu na sidebar */
+.author-card{
+  display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px 20px;align-items:start;
+  margin-top:28px;padding:20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--bg);
 }
-.Profile .profile-img:hover,
-.Profile .team-member:hover .profile-img{
-  transform:scale(1.07);
-  box-shadow:0 0 0 3px var(--accent),0 0 22px rgba(30,94,255,.65);
+.author-card__photo{
+  width:88px;height:88px;object-fit:cover;border-radius:50%;display:block;
+  border:3px solid var(--surface);box-shadow:0 0 0 2px var(--accent);
 }
-.Profile a.visit-profile{
-  display:inline-block;margin-top:4px;padding:7px 18px;
-  border:1px solid var(--line);border-radius:99px;font-size:.85rem;
-  color:var(--text);transition:border-color .2s,transform .2s,color .2s;
+.author-card__photo--empty{background:var(--line)}
+.author-card__name{margin:0 0 6px;font:700 1.05rem/1.3 var(--font);color:var(--title)}
+.author-card__name a{color:inherit}
+.author-card__name a:hover{color:var(--link)}
+.author-card__about{margin:0 0 12px;font-size:.9rem;line-height:1.55;color:var(--muted)}
+.author-card__link{
+  display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border:1px solid var(--line);
+  border-radius:99px;font-size:.85rem;color:var(--text);
 }
-.Profile a.visit-profile:hover{
-  border-color:var(--accent);color:var(--link);
-  transform:translateY(-2px);text-decoration:none;
+.author-card__link:hover{border-color:var(--accent);color:var(--link)}
+@media(max-width:480px){
+  .author-card{grid-template-columns:1fr;justify-items:center;text-align:center}
 }
 
 /* Rodapé */
 footer.footer{background:var(--navy);color:#b9c6e4;padding-block:36px;text-align:center;font-size:.9rem}
 footer.footer a,footer.footer svg{color:#fff;fill:#fff}
-footer.footer strong{display:block;font:800 1.35rem var(--display);text-transform:uppercase;letter-spacing:-.01em;color:#fff}
+footer.footer strong{display:block;margin:0 0 10px;font:800 1.35rem var(--display);text-transform:uppercase;letter-spacing:-.01em;color:#fff}
+footer.footer #sobre_rodape{margin-top:4px}
+footer.footer #sobre_rodape .widget-content{margin:0;line-height:1.55;opacity:.92}
 footer.footer .Attribution svg{width:18px;height:18px;vertical-align:middle}
+html[data-theme=dark] .tag,
+html[data-theme=dark] .btn,
+html[data-theme=dark] .share button,
+html[data-theme=dark] .to-top{background:var(--accent)}
+html[data-theme=dark] .Label li a:hover{background:var(--accent)}
 .to-top{position:fixed;right:18px;bottom:18px;z-index:40;background:var(--accent);opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .to-top.show{opacity:1;pointer-events:auto}
 
@@ -289,6 +332,9 @@ footer.footer .Attribution svg{width:18px;height:18px;vertical-align:middle}
   .card--hero{min-height:380px}
   .card--hero .card__body{padding:80px 20px 20px}
   .card--hero p{display:none}
+  .post-nav{grid-template-columns:1fr}
+  .post-nav__next{text-align:left;align-items:flex-start}
+  .related__list{grid-template-columns:1fr}
   .layout{padding-block:20px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -359,10 +405,16 @@ footer.footer .Attribution svg{width:18px;height:18px;vertical-align:middle}
     }
     body#layout #antes_posts,
     body#layout #page_body,
-    body#layout #depois_posts{
+    body#layout #depois_posts,
+    body#layout #apos_materia{
       float:none!important;clear:both!important;
       width:100%!important;display:block!important;
     }
+    body#layout .home-only,
+    body#layout .post-only,
+    body#layout #antes_posts,
+    body#layout #depois_posts,
+    body#layout #apos_materia{display:block!important;visibility:visible!important}
     body#layout aside.sidebar,body#layout .sidebar{
       display:block!important;float:right!important;
       width:32%!important;clear:none!important;
@@ -409,6 +461,8 @@ footer.footer .Attribution svg{width:18px;height:18px;vertical-align:middle}
 </head>
 
 <body>
+  <b:class cond='data:view.isHomepage' name='home-view'/>
+  <b:class cond='data:view.isPost' name='post-view'/>
   <b:class cond='data:view.isSingleItem' name='item-view'/>
 
   <a class='sr' href='#conteudo'>Pular para o conteúdo</a>
@@ -622,9 +676,9 @@ footer.footer .Attribution svg{width:18px;height:18px;vertical-align:middle}
 
   <div class='wrap layout'>
     <main id='conteudo'>
-      <b:section class='area area-before' id='antes_posts' name='Antes das postagens' showaddelement='true'/>
-      <b:section class='main' id='page_body' name='Postagens' showaddelement='false'>
-        <b:widget id='Blog1' locked='true' title='Postagens no blog' type='Blog' version='2' visible='true'>
+      <b:section class='area area-before home-only' id='antes_posts' name='1) Capa — gadgets acima da grade' showaddelement='true'/>
+      <b:section class='main' id='page_body' name='2) Postagens (capa + artigo)' showaddelement='false'>
+        <b:widget id='Blog1' locked='true' title='Capa e artigo — editar opções' type='Blog' version='2' visible='true'>
           <b:widget-settings>
             <b:widget-setting name='showDateHeader'>false</b:widget-setting>
             <b:widget-setting name='showShareButtons'>true</b:widget-setting>
@@ -633,7 +687,7 @@ footer.footer .Attribution svg{width:18px;height:18px;vertical-align:middle}
             <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
             <b:widget-setting name='timestampLabel'/>
             <b:widget-setting name='reactionsLabel'/>
-            <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+            <b:widget-setting name='showAuthorProfile'>true</b:widget-setting>
             <b:widget-setting name='style.layout'>1x1</b:widget-setting>
             <b:widget-setting name='showLabels'>true</b:widget-setting>
             <b:widget-setting name='showLocation'>true</b:widget-setting>
@@ -705,22 +759,44 @@ footer.footer .Attribution svg{width:18px;height:18px;vertical-align:middle}
                 </b:loop>
               </b:if>
               <h1><data:post.title/></h1>
-              <b:if cond='data:view.isPost and (data:this.showAuthor or data:this.showTimestamp)'>
-                <p class='meta'>
-                  <b:if cond='data:this.showAuthor'>Por <data:post.author.name/></b:if>
-                  <b:if cond='data:this.showAuthor and data:this.showTimestamp'> &#183; </b:if>
-                  <b:if cond='data:this.showTimestamp'>
-                    <time expr:datetime='data:post.date.iso8601'><b:eval expr='data:post.date format &quot;d MMMM yyyy&quot;'/></time>
+              <b:if cond='data:view.isPost'>
+                <div class='article__meta'>
+                  <b:if cond='data:widgets.Blog.first.showAuthor != &quot;false&quot;'>
+                    <span class='article__meta-item'>Por <data:post.author.name/></span>
                   </b:if>
-                  <span id='reading-time'/>
-                </p>
+                  <b:if cond='data:widgets.Blog.first.showTimestamp != &quot;false&quot;'>
+                    <span class='article__meta-item'>
+                      <time expr:datetime='data:post.date.iso8601'><data:post.date/></time>
+                    </span>
+                  </b:if>
+                  <b:if cond='data:post.lastUpdated'>
+                    <b:if cond='data:post.lastUpdated != data:post.date'>
+                      <span class='article__meta-item article__meta-updated'>
+                        Atualizado <time expr:datetime='data:post.lastUpdated.iso8601'><data:post.lastUpdated/></time>
+                      </span>
+                    </b:if>
+                  </b:if>
+                  <span class='article__meta-item' id='reading-time'/>
+                  <b:if cond='data:widgets.Blog.first.showLabels != &quot;false&quot; and data:post.labels'>
+                    <span class='article__meta-cats'>
+                      <b:loop values='data:post.labels' var='label'>
+                        <a expr:href='data:label.url' rel='tag'><data:label.name/></a>
+                      </b:loop>
+                    </span>
+                  </b:if>
+                </div>
+              </b:if>
+              <b:if cond='data:view.isPost and data:post.featuredImage'>
+                <figure class='article__hero'>
+                  <img decoding='async' expr:alt='data:post.title.escaped' expr:src='resizeImage(data:post.featuredImage, 1200, &quot;16:9&quot;)' expr:srcset='resizeImage(data:post.featuredImage, 640, &quot;16:9&quot;) + &quot; 640w, &quot; + resizeImage(data:post.featuredImage, 960, &quot;16:9&quot;) + &quot; 960w, &quot; + resizeImage(data:post.featuredImage, 1200, &quot;16:9&quot;) + &quot; 1200w, &quot; + resizeImage(data:post.featuredImage, 1600, &quot;16:9&quot;) + &quot; 1600w&quot;' fetchpriority='high' height='675' sizes='(max-width: 960px) 100vw, 830px' width='1200'/>
+                </figure>
               </b:if>
               <div class='post-body entry-content' expr:id='&quot;post-body-&quot; + data:post.id'>
                 <data:post.body/>
               </div>
               <b:if cond='data:view.isPost'>
                 <b:if cond='data:this.showLabels and data:post.labels'>
-                  <div class='labels'>
+                  <div class='labels' id='marcadores'>
                     <b:loop values='data:post.labels' var='label'>
                       <a expr:href='data:label.url' rel='tag'>#<data:label.name/></a>
                     </b:loop>
@@ -736,6 +812,63 @@ footer.footer .Attribution svg{width:18px;height:18px;vertical-align:middle}
                     <button id='copy-btn' type='button'><svg aria-hidden='true' class='ico ico-link' focusable='false' viewBox='0 0 640 512'><path d='M579.8 267.7c56.5-56.5 56.5-148 0-204.5c-50-50-128.8-56.5-186.3-15.4l-1.6 1.1c-14.4 10.3-17.7 30.3-7.4 44.6s30.3 17.7 44.6 7.4l1.6-1.1c32.1-22.9 76-19.3 103.8 8.6c31.5 31.5 31.5 82.5 0 114L422.3 334.8c-31.5 31.5-82.5 31.5-114 0c-27.9-27.9-31.5-71.8-8.6-103.8l1.1-1.6c10.3-14.4 6.9-34.4-7.4-44.6s-34.4-6.9-44.6 7.4l-1.1 1.6C206.5 251.2 213 330 263 380c56.5 56.5 148 56.5 204.5 0L579.8 267.7zM60.2 244.3c-56.5 56.5-56.5 148 0 204.5c50 50 128.8 56.5 186.3 15.4l1.6-1.1c14.4-10.3 17.7-30.3 7.4-44.6s-30.3-17.7-44.6-7.4l-1.6 1.1c-32.1 22.9-76 19.3-103.8-8.6C74 372 74 321 105.5 289.5L217.7 177.2c31.5-31.5 82.5-31.5 114 0c27.9 27.9 31.5 71.8 8.6 103.9l-1.1 1.6c-10.3 14.4-6.9 34.4 7.4 44.6s34.4 6.9 44.6-7.4l1.1-1.6C433.5 260.8 427 182 377 132c-56.5-56.5-148-56.5-204.5 0L60.2 244.3z'/></svg><svg aria-hidden='true' class='ico ico-check' focusable='false' viewBox='0 0 448 512'><path d='M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z'/></svg><span>Copiar link</span></button>
                   </div>
                 </b:if>
+                <!-- Ordem: corpo → share → autor → nav → relacionadas → comentários -->
+                <aside class='author-card'>
+                  <b:if cond='data:post.author.authorPhoto.image'>
+                    <img class='author-card__photo' expr:alt='data:post.author.name' expr:src='data:post.author.authorPhoto.image' height='88' width='88'/>
+                  <b:elseif cond='data:post.author.authorPhoto.url'/>
+                    <img class='author-card__photo' expr:alt='data:post.author.name' expr:src='data:post.author.authorPhoto.url' height='88' width='88'/>
+                  <b:else/>
+                    <div aria-hidden='true' class='author-card__photo author-card__photo--empty'/>
+                  </b:if>
+                  <div class='author-card__body'>
+                    <h2 class='author-card__name'>
+                      <b:if cond='data:post.author.profileUrl'>
+                        <a expr:href='data:post.author.profileUrl' rel='author'><data:post.author.name/></a>
+                      <b:else/>
+                        <data:post.author.name/>
+                      </b:if>
+                    </h2>
+                    <b:if cond='data:post.author.aboutMe'>
+                      <p class='author-card__about'><data:post.author.aboutMe/></p>
+                    </b:if>
+                    <b:if cond='data:post.author.profileUrl'>
+                      <a class='author-card__link' expr:href='data:post.author.profileUrl' rel='author'>Ver perfil</a>
+                    </b:if>
+                  </div>
+                </aside>
+                <b:if cond='data:newerPageUrl or data:olderPageUrl'>
+                  <nav aria-label='Navegação entre postagens' class='post-nav'>
+                    <b:if cond='data:olderPageUrl'>
+                      <a class='post-nav__link post-nav__prev' expr:href='data:olderPageUrl'>
+                        <svg aria-hidden='true' class='post-nav__ico' focusable='false' viewBox='0 0 24 24'><path d='M15 18l-6-6 6-6'/></svg>
+                        <span class='post-nav__dir'>Anterior</span>
+                        <span class='post-nav__hint'>Postagem mais antiga</span>
+                      </a>
+                    <b:else/>
+                      <span class='post-nav__link post-nav__prev post-nav__link--empty'/>
+                    </b:if>
+                    <b:if cond='data:newerPageUrl'>
+                      <a class='post-nav__link post-nav__next' expr:href='data:newerPageUrl'>
+                        <svg aria-hidden='true' class='post-nav__ico' focusable='false' viewBox='0 0 24 24'><path d='M9 18l6-6-6-6'/></svg>
+                        <span class='post-nav__dir'>Próxima</span>
+                        <span class='post-nav__hint'>Postagem mais recente</span>
+                      </a>
+                    <b:else/>
+                      <span class='post-nav__link post-nav__next post-nav__link--empty'/>
+                    </b:if>
+                  </nav>
+                </b:if>
+                <b:if cond='data:post.labels'>
+                  <b:loop index='n' values='data:post.labels' var='label'>
+                    <b:if cond='data:n == 0'>
+                      <section class='related' data-max='4' expr:data-label='data:label.name' expr:data-post-id='data:post.id' id='related'>
+                        <h2>Relacionadas</h2>
+                        <p class='related__cat'>Em <a expr:href='data:label.url'><data:label.name/></a></p>
+                      </section>
+                    </b:if>
+                  </b:loop>
+                </b:if>
               </b:if>
               <b:include data='post' name='commentPicker'/>
             </article>
@@ -749,7 +882,7 @@ footer.footer .Attribution svg{width:18px;height:18px;vertical-align:middle}
                 </b:if>
               </a>
               <div class='card__body'>
-                <b:if cond='data:this.showLabels and data:post.labels'>
+                <b:if cond='data:post.labels'>
                   <b:loop index='n' values='data:post.labels' var='label'>
                     <b:if cond='data:n == 0'><a class='tag' expr:href='data:label.url'><data:label.name/></a></b:if>
                   </b:loop>
@@ -760,7 +893,13 @@ footer.footer .Attribution svg{width:18px;height:18px;vertical-align:middle}
                   </a>
                 </h2>
                 <p><b:eval expr='data:post.body snippet {length: 140, links: false, linebreaks: false}'/></p>
-                <div class='meta'><time expr:datetime='data:post.date.iso8601'><b:eval expr='data:post.date format &quot;d MMM yyyy&quot;'/></time></div>
+                <div class='card__meta'>
+                  <b:if cond='data:post.author.name'>
+                    <span class='card__meta-author'><data:post.author.name/></span>
+                    <span aria-hidden='true' class='card__meta-sep'>·</span>
+                  </b:if>
+                  <time expr:datetime='data:post.date.iso8601'><b:eval expr='data:post.date format &quot;d MMM yyyy&quot;'/></time>
+                </div>
               </div>
             </article>
           </b:includable>
@@ -1159,7 +1298,8 @@ footer.footer .Attribution svg{width:18px;height:18px;vertical-align:middle}
 </b:includable>
         </b:widget>
       </b:section>
-      <b:section class='area area-after' id='depois_posts' name='Depois das postagens' showaddelement='true'/>
+      <b:section class='area area-after home-only' id='depois_posts' name='3) Capa — gadgets abaixo da grade' showaddelement='true'/>
+      <b:section class='area area-after post-only' id='apos_materia' name='4) Artigo — gadgets abaixo do conteúdo' showaddelement='true'/>
     </main>
 
     <aside class='sidebar'>
@@ -1185,7 +1325,7 @@ footer.footer .Attribution svg{width:18px;height:18px;vertical-align:middle}
             </ul>
           </b:includable>
         </b:widget>
-        <b:widget id='Label1' locked='false' title='Marcadores' type='Label' version='2' visible='true'>
+        <b:widget id='Label1' locked='false' title='Categorias' type='Label' version='2' visible='true'>
           <b:widget-settings>
             <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
             <b:widget-setting name='display'>LIST</b:widget-setting>
@@ -1236,7 +1376,7 @@ footer.footer .Attribution svg{width:18px;height:18px;vertical-align:middle}
   </ul>
 </b:includable>
         </b:widget>
-        <b:widget id='Profile1' locked='false' title='Quem sou eu' type='Profile' visible='true'>
+        <b:widget id='Profile1' locked='false' title='Quem sou eu' type='Profile' visible='false'>
           <b:widget-settings>
             <b:widget-setting name='showaboutme'>true</b:widget-setting>
             <b:widget-setting name='showlocation'>false</b:widget-setting>
@@ -1532,8 +1672,75 @@ footer.footer .Attribution svg{width:18px;height:18px;vertical-align:middle}
     const body = document.querySelector('.article .post-body');
     const time = $id('reading-time');
     if (body && time) {
-      const words = body.textContent.trim().split(/\s+/).length;
-      time.textContent = `· ${Math.max(1, Math.round(words / 200))} min de leitura`;
+      const words = body.textContent.trim().split(/\s+/).filter(Boolean).length;
+      time.textContent = `${Math.max(1, Math.round(words / 200))} min de leitura`;
+    }
+
+    const hero = document.querySelector('.article__hero img');
+    if (hero && body) {
+      const norm = (src) => (src || '').replace(/\/s\d+(-[a-z0-9-]+)?\//gi, '/').replace(/\?.*$/, '');
+      const heroKey = norm(hero.currentSrc || hero.src);
+      const firstImg = body.querySelector('img');
+      if (firstImg && heroKey && norm(firstImg.src).includes(heroKey.split('/').slice(-1)[0])) {
+        const wrap = firstImg.closest('.separator') || firstImg.closest('a') || firstImg;
+        wrap.style.display = 'none';
+      }
+    }
+
+    const related = $id('related');
+    if (related) {
+      const label = related.dataset.label;
+      const postId = related.dataset.postId;
+      const max = Number(related.dataset.max) || 4;
+      if (label && postId) {
+        fetch(`/feeds/posts/summary/-/${encodeURIComponent(label)}?alt=json&max-results=${max + 1}`)
+          .then((r) => r.json())
+          .then(({ feed }) => {
+            const entries = (feed.entry || [])
+              .filter((entry) => !String(entry.id?.$t || '').endsWith(`.post-${postId}`))
+              .slice(0, max);
+            if (!entries.length) {
+              related.hidden = true;
+              return;
+            }
+            const list = document.createElement('ul');
+            list.className = 'related__list';
+            entries.forEach((entry) => {
+              const href = (entry.link || []).find((l) => l.rel === 'alternate')?.href;
+              if (!href) return;
+              const title = entry.title?.$t || 'Sem título';
+              const media = entry.media$thumbnail?.url
+                || (entry.media$group?.media$thumbnail || [])[0]?.url
+                || '';
+              const li = document.createElement('li');
+              li.className = 'related__item';
+              const a = document.createElement('a');
+              a.href = href;
+              if (media) {
+                const img = document.createElement('img');
+                img.className = 'related__thumb';
+                img.src = media.replace(/\/s\d+(-c)?\//, '/s400-c/');
+                img.alt = '';
+                img.width = 400;
+                img.height = 225;
+                img.loading = 'lazy';
+                a.append(img);
+              }
+              const span = document.createElement('span');
+              span.className = 'related__title';
+              span.textContent = title;
+              a.append(span);
+              li.append(a);
+              list.append(li);
+            });
+            if (!list.children.length) {
+              related.hidden = true;
+              return;
+            }
+            related.append(list);
+          })
+          .catch(() => { related.hidden = true; });
+      }
     }
 
     const share = $id('share');

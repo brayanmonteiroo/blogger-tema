@@ -33,10 +33,11 @@ Para **como** o Blogger trata seções/Layout/widgets, a fonte da verdade contin
 | Busca | `search_top` | false | |
 | Menu | `page_list_top` | true | PageList |
 | Faixa abaixo do menu | `destaque_topo` | true | banner/aviso |
-| Antes das postagens | `antes_posts` | true | |
+| Home — antes das postagens | `antes_posts` | true | some na matéria |
 | Postagens | `page_body` | false | Blog locked |
-| Depois das postagens | `depois_posts` | true | |
-| Barra lateral | `sidebar_bottom` | true | preferred; PopularPosts, Label, Profile, AdSense, Archive |
+| Home — depois das postagens | `depois_posts` | true | some na matéria |
+| Matéria — abaixo do artigo | `apos_materia` | true | só post |
+| Barra lateral | `sidebar_bottom` | true | preferred; PopularPosts, Label, Archive; Profile oculto |
 | Logo do rodapé | `logo_rodape` | true | maxwidgets=1 |
 | Rodapé colunas 1–3 | `rodape_1..3` | true | |
 | Texto do rodapé | `sobre_rodape` | true | Text1 editável |
@@ -52,12 +53,36 @@ Para **como** o Blogger trata seções/Layout/widgets, a fonte da verdade contin
 ## Sidebar
 
 - **Mais lidas** (`PopularPosts1`): `timeRange=LAST_WEEK`, miniaturas no markup do tema (`resizeImage` 144, 1:1). Ordem pode diferir do painel de estatísticas (períodos/atraso de recálculo)
-- **Marcadores** / **Arquivo**: hovers alinhados ao restante do tema
-- **Profile (Quem sou eu)**:
-  - Nome = `<p class="profile-name">` **texto**, não link (fora do `<dl>`)
-  - `<dl>` só com pares `dt`/`dd` (Local / Sobre); link “Ver perfil” **fora** do `dl`
-  - Foto = sem `<a>`; anel accent; 96px
-  - **Um único link**: `.visit-profile`
+- **Categorias** (`Label1`) / **Arquivo**
+- **Profile1**: `visible=false` na sidebar — o “Quem sou eu” saiu; autor aparece no **card da matéria** (`author.name`, `aboutMe`, foto, `profileUrl`). Rede social do autor **não** existe na API do Blogger (só link do perfil).
+
+## Layout: capa vs artigo (limitação do Blogger)
+
+O Blogger tem **um único** canvas Layout — **não** existem duas telas “editar capa” / “editar artigo”. O gadget **«Capa e artigo — editar opções»** (`Blog1`) controla as duas views (marque autor/data/marcadores/share no lápis do gadget).
+
+Para **adicionar gadgets** extras, seções numeradas:
+
+| Seção no painel | id | No site |
+|-----------------|-----|---------|
+| 1) Capa — gadgets acima da grade | `antes_posts` | só listas |
+| 2) Postagens (capa + artigo) | `page_body` | Blog locked |
+| 3) Capa — gadgets abaixo da grade | `depois_posts` | só listas |
+| 4) Artigo — gadgets abaixo do conteúdo | `apos_materia` | só artigo |
+| Barra lateral | `sidebar_bottom` | todas |
+
+No editor Layout as quatro aparecem. Classes `home-view` / `post-view` no `<body>`.
+
+**Formato de data nos cards:** `format … "d MMM yyyy"` (fixo). Formato “nativo” do blog: Configurações → Idioma e formatação.
+
+## Matéria (`artigo`) — ordem fixa
+
+1. Tag → `h1` → meta (autor, data, leitura, cats) — sem resumo  
+2. Destaque → corpo → marcadores → Compartilhe  
+3. **Card do autor** → **Nav** → **Relacionadas** → comentários  
+
+## Cards da home (`cartao`)
+
+Categoria → título → snippet → **autor · data** (sempre, se houver dados).
 
 ## SEO e compartilhamento (só código)
 
@@ -84,9 +109,9 @@ No markup de `artigo` / `cartao`, respeitar:
 
 | Setting | Efeito |
 |---------|--------|
-| `showAuthor` | “Por …” na matéria |
-| `showTimestamp` | data na matéria |
-| `showLabels` | tag do topo + lista `#marcadores` + tags nos cards |
+| `showAuthor` | “Por …” na meta da matéria |
+| `showTimestamp` | data (+ atualização se houver) na meta |
+| `showLabels` | tag do topo + cats na meta + `#marcadores` + tags nos cards |
 | `showShareButtons` | bloco Compartilhe |
 
 Defaults no XML: autor/data/marcadores/share ligados (`showAuthor=true`).
