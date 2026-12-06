@@ -142,11 +142,13 @@ img{max-width:100%;height:auto}
 .article__meta-cats a:hover{border-color:var(--accent);color:var(--link)}
 .article__hero{margin:20px 0 0;border-radius:12px;overflow:hidden}
 .article__hero img{display:block;width:100%;height:auto}
-/* Destaque no tema: esconde a mesma img no início do corpo (evita duplicar) */
-.article:has(.article__hero) .post-body > .separator:first-child,
-.article:has(.article__hero) .post-body > div.separator:first-of-type,
-.article:has(.article__hero) .post-body > a:first-child:has(img),
-.article:has(.article__hero) .post-body > img:first-child{display:none!important}
+/* Imagens/legendas do editor Blogger (tabelas e .separator) */
+.post-body .tr-caption-container{margin:1.5rem auto;max-width:100%}
+.post-body .tr-caption-container td{padding:0}
+.post-body .tr-caption-container img{display:block;margin-inline:auto;max-width:100%;height:auto}
+.post-body .tr-caption{display:block;padding:.5rem .25rem 0;font-size:.9rem;line-height:1.4;color:var(--muted);text-align:center}
+.post-body .separator{clear:both;margin:1.5rem 0;text-align:center}
+.post-body .separator img{display:inline-block;max-width:100%;height:auto;vertical-align:middle}
 .post-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
 .post-nav__link{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;color:var(--title);min-height:72px;justify-content:center;transition:border-color .2s,color .2s;position:relative}
 .post-nav__link:hover{border-color:var(--accent);color:var(--link)}
@@ -1687,14 +1689,28 @@ html[data-theme=dark] .Label li a:hover{background:var(--accent)}
       time.textContent = `${Math.max(1, Math.round(words / 200))} min de leitura`;
     }
 
+    /* Só remove duplicata do destaque se for imagem “solta” (sem legenda).
+       Nunca esconde .tr-caption-container — senão fica só a legenda órfã. */
     const hero = document.querySelector('.article__hero img');
     if (hero && body) {
-      const norm = (src) => (src || '').replace(/\/s\d+(-[a-z0-9-]+)?\//gi, '/').replace(/\?.*$/, '');
-      const heroKey = norm(hero.currentSrc || hero.src);
-      const firstImg = body.querySelector('img');
-      if (firstImg && heroKey && norm(firstImg.src).includes(heroKey.split('/').slice(-1)[0])) {
-        const wrap = firstImg.closest('.separator') || firstImg.closest('a') || firstImg;
-        wrap.style.display = 'none';
+      const fileOf = (src) => {
+        try {
+          const path = decodeURIComponent((src || '').split('?')[0]);
+          return path.split('/').pop() || '';
+        } catch (e) {
+          return '';
+        }
+      };
+      const heroFile = fileOf(hero.currentSrc || hero.src);
+      if (heroFile) {
+        const imgs = body.querySelectorAll('img');
+        for (const img of imgs) {
+          if (fileOf(img.currentSrc || img.src) !== heroFile) continue;
+          if (img.closest('.tr-caption-container')) break;
+          const wrap = img.closest('.separator') || img.closest('a') || img;
+          wrap.style.display = 'none';
+          break;
+        }
       }
     }
 

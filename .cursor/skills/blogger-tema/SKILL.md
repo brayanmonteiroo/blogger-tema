@@ -66,6 +66,7 @@ Fazer no XML o que o tema controla; o resto fica com o autor do blog.
 - **Open Graph / Twitter**: com destaque 1200×630; sem destaque, logo
 - **Blog (Layout)**: respeitar `data:this.showAuthor|showTimestamp|showLabels|showShareButtons`
 - **Matéria**: meta (sem resumo) → destaque → corpo → share → prev/next → relacionadas 2×2 → **card do autor**; seções Layout `antes_posts`/`depois_posts` (home) e `apos_materia` (post)
+- **Dedupe destaque/corpo**: só imagem solta (sem legenda); nunca `.tr-caption-container`; sem CSS `:first-of-type` em `.separator`
 - **Imagens do tema**: `alt` real; `width`/`height`; cards com srcset; Mais lidas com alt=título
 - **Fontes**: só **Inter** (async: preload + `media=print` onload + noscript); pesos 400/600/700/800 — não misturar segunda família; tamanhos de título ~25% menores que com Barlow Condensed
 - **A11y**: skip link, `nav`, iframes de comentário com `title`; Profile `dl` só com `dt`/`dd`

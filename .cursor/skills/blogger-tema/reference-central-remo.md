@@ -87,6 +87,13 @@ No editor Layout as quatro aparecem. Classes `home-view` / `post-view` no `<body
 
 Categoria → título → snippet → **autor · data** (sempre, se houver dados).
 
+## Imagens no corpo da matéria
+
+- Destaque (`article__hero`) + mesma imagem no body: dedupe **só** se a cópia for “solta” (`.separator` / link / `img` sem legenda)
+- **Nunca** esconder `.tr-caption-container` — senão sobra só a legenda
+- **Não** usar CSS `:first-of-type`/`:first-child` em `.separator` — a 1ª `.separator` do body pode ser outra foto (ex.: Baenão), não a do destaque
+- Estilos: `.tr-caption-container`, `.tr-caption`, `.separator` no `.post-body`
+
 ## SEO e compartilhamento (só código)
 
 - `meta name="description"`: `data:view.description` **ou** fallback do blog (capa **e** matéria)
