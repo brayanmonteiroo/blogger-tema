@@ -147,7 +147,7 @@ Defaults no XML: autor/data/marcadores/share ligados (`showAuthor=true`).
   - `data-website-id` — site no Umami
   - `data-performance='true'` — Core Web Vitals (aba Performance)
   - `data-errors='true'` — erros JS / promises (aba Errors); requer Umami ≥ 3.5
-  - `data-domains` — só `centralremo.blogspot.com` (evita staging/outros hosts)
+  - `data-domains` — `www.centraldoremo.com.br,centraldoremo.com.br` (canônico + apex do redirect); sem o host atual o tracker ignora a visita em silêncio
   - `data-environment='production'`
 - Docs: https://docs.umami.is/docs/tracker-configuration · https://docs.umami.is/docs/performance · https://docs.umami.is/docs/error-tracking
 

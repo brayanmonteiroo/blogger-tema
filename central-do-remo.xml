@@ -480,7 +480,7 @@ html[data-theme=dark] .Label li a:hover{background:var(--accent)}
               <b:widget-setting name='sectionWidth'>0</b:widget-setting>
               <b:widget-setting name='shrinkToFit'>true</b:widget-setting>
               <b:widget-setting name='displayWidth'>960</b:widget-setting>
-              <b:widget-setting name='link'>https://centralremo.blogspot.com/</b:widget-setting>
+              <b:widget-setting name='link'>https://www.centraldoremo.com.br/</b:widget-setting>
               <b:widget-setting name='caption'/>
             </b:widget-settings>
             <b:includable id='main'>
@@ -613,7 +613,7 @@ html[data-theme=dark] .Label li a:hover{background:var(--accent)}
       <b:section class='wrap' id='page_list_top' name='Menu' showaddelement='true'>
         <b:widget id='PageList1' locked='false' title='' type='PageList' version='2' visible='true'>
           <b:widget-settings>
-            <b:widget-setting name='pageListJson'><![CDATA[{"home":{"href":"http://centralremo.blogspot.com/","position":0,"title":"Página inicial"}}]]></b:widget-setting>
+            <b:widget-setting name='pageListJson'><![CDATA[{"home":{"href":"https://www.centraldoremo.com.br/","position":0,"title":"Página inicial"}}]]></b:widget-setting>
             <b:widget-setting name='homeTitle'>Página inicial</b:widget-setting>
           </b:widget-settings>
           <b:includable id='main'>
@@ -1559,7 +1559,7 @@ html[data-theme=dark] .Label li a:hover{background:var(--accent)}
             <b:widget-setting name='sectionWidth'>0</b:widget-setting>
             <b:widget-setting name='shrinkToFit'>true</b:widget-setting>
             <b:widget-setting name='displayWidth'>960</b:widget-setting>
-            <b:widget-setting name='link'>https://centralremo.blogspot.com/</b:widget-setting>
+            <b:widget-setting name='link'>https://www.centraldoremo.com.br/</b:widget-setting>
             <b:widget-setting name='caption'/>
           </b:widget-settings>
           <b:includable id='main'>
@@ -1614,15 +1614,15 @@ html[data-theme=dark] .Label li a:hover{background:var(--accent)}
             <b:widget-settings>
               <b:widget-setting name='sorting'>NONE</b:widget-setting>
               <b:widget-setting name='text-0'>Sobre</b:widget-setting>
-              <b:widget-setting name='link-0'>https://centralremo.blogspot.com/p/sobre.html</b:widget-setting>
+              <b:widget-setting name='link-0'>https://www.centraldoremo.com.br/p/sobre.html</b:widget-setting>
               <b:widget-setting name='text-1'>Política de Privacidade</b:widget-setting>
-              <b:widget-setting name='link-1'>https://centralremo.blogspot.com/p/politica-de-privacidade.html</b:widget-setting>
+              <b:widget-setting name='link-1'>https://www.centraldoremo.com.br/p/politica-de-privacidade.html</b:widget-setting>
               <b:widget-setting name='text-2'>Política de Cookies</b:widget-setting>
-              <b:widget-setting name='link-2'>https://centralremo.blogspot.com/p/politica-de-cookies.html</b:widget-setting>
+              <b:widget-setting name='link-2'>https://www.centraldoremo.com.br/p/politica-de-cookies.html</b:widget-setting>
               <b:widget-setting name='text-3'>Feed</b:widget-setting>
-              <b:widget-setting name='link-3'>https://centralremo.blogspot.com/feeds/posts/default</b:widget-setting>
+              <b:widget-setting name='link-3'>https://www.centraldoremo.com.br/feeds/posts/default</b:widget-setting>
               <b:widget-setting name='text-4'>Sitemap</b:widget-setting>
-              <b:widget-setting name='link-4'>https://centralremo.blogspot.com/sitemap.xml</b:widget-setting>
+              <b:widget-setting name='link-4'>https://www.centraldoremo.com.br/sitemap.xml</b:widget-setting>
             </b:widget-settings>
             <b:includable id='main'>
               <ul>
@@ -1815,7 +1815,7 @@ html[data-theme=dark] .Label li a:hover{background:var(--accent)}
     Docs: https://docs.umami.is/docs/tracker-configuration
   -->
   <b:if cond='!data:view.isLayoutMode'>
-    <script data-domains='centralremo.blogspot.com,www.centralremo.blogspot.com' data-environment='production' data-errors='true' data-performance='true' data-website-id='170ced65-f601-4c3b-a436-82fb51b30a99' defer='defer' src='https://umami.brayan.dev/script.js'/>
+    <script data-domains='www.centraldoremo.com.br,centraldoremo.com.br' data-environment='production' data-errors='true' data-performance='true' data-website-id='170ced65-f601-4c3b-a436-82fb51b30a99' defer='defer' src='https://umami.brayan.dev/script.js'/>
   </b:if>
 </body>
 </html>

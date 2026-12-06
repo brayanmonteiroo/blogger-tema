@@ -1,6 +1,6 @@
 # blogger-tema
 
-Tema XML do [Central do Remo](https://centralremo.blogspot.com/) para Blogger (Layouts v3): responsivo, editável pelo painel Layout, com SEO/Open Graph e modo claro/escuro.
+Tema XML do [Central do Remo](https://www.centraldoremo.com.br/) para Blogger (Layouts v3): responsivo, editável pelo painel Layout, com SEO/Open Graph e modo claro/escuro.
 
 ## Arquivos
 
