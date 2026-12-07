@@ -56,7 +56,9 @@ Para **como** o Blogger trata seções/Layout/widgets, a fonte da verdade contin
 ## Sidebar
 
 - **Mais lidas** (`PopularPosts1`): `timeRange=LAST_WEEK`, miniaturas no markup do tema (`resizeImage` 144, 1:1). Ordem pode diferir do painel de estatísticas (períodos/atraso de recálculo)
-- **Categorias** (`Label1`) / **Arquivo**
+- **Categorias** (`Label1`): sempre `<span class='label-count'><data:label.count/></span>` (sem `b:if` em `showFreqNumbers` — o Layout guarda `false` e sobrescreve o XML); parênteses no CSS, igual Arquivo
+- **Arquivo** (`BlogArchive1`): `.post-count` com `(N)`
+- **Lightbox** (clique em img do post): `.CSS_LIGHTBOX{z-index:100!important}` — o bundle do Blogger usa `10`, abaixo do `.topbar` (`50`)
 - **Profile1**: `visible=false` na sidebar — o “Quem sou eu” saiu; autor aparece no **card da matéria** (`author.name`, `aboutMe`, foto, `profileUrl`). Rede social do autor **não** existe na API do Blogger (só link do perfil).
 
 ## Layout: capa vs artigo (limitação do Blogger)

@@ -220,11 +220,10 @@ html[data-theme=dark] #comment-editor{filter:invert(1) hue-rotate(180deg);mix-bl
 .popular a{display:flex;gap:12px;align-items:center;color:var(--title);font-weight:600;font-size:.84rem;line-height:1.35}
 .popular img{width:72px;height:72px;flex:none;object-fit:cover;border-radius:10px}
 .Label ul{display:flex;flex-wrap:wrap;gap:8px}
-.Label .label-count{margin-left:4px}
+.Label .label-count,.BlogArchive .post-count{margin-left:6px;color:var(--muted);font-size:.85rem}
+.Label .label-count::before,.BlogArchive .post-count::before{content:'('}
+.Label .label-count::after,.BlogArchive .post-count::after{content:')'}
 .BlogArchive li{padding:5px 0;list-style:none}
-.BlogArchive .post-count{margin-left:6px;color:var(--muted);font-size:.85rem}
-.BlogArchive .post-count::before{content:'('}
-.BlogArchive .post-count::after{content:')'}
 .BlogArchive a{color:var(--text)}
 .Profile svg{width:48px;height:48px;fill:var(--muted)}
 .Profile dl,.Profile dd{margin:0 0 10px}
@@ -280,7 +279,8 @@ footer.footer .area a{color:var(--link)}
 .BlogArchive a,.popular a{transition:color .2s,transform .2s}
 .BlogArchive a:hover,.popular a:hover{color:var(--link)}
 .Label li a{transition:background-color .2s,border-color .2s,color .2s}
-.Label li a:hover{background:var(--accent);color:#fff}
+.Label li a:hover,.Label li a:hover .label-count{background:var(--accent);color:#fff}
+.Label li a:hover .label-count{background:transparent}
 .btn,.share a,.share button,.search button{transition:filter .2s,transform .2s}
 .btn:hover,.share a:hover,.share button:hover,.search button:hover{filter:brightness(1.15);transform:translateY(-2px)}
 
@@ -320,6 +320,8 @@ html[data-theme=dark] .share button,
 html[data-theme=dark] .to-top{background:var(--accent)}
 html[data-theme=dark] .Label li a:hover{background:var(--accent)}
 .to-top{position:fixed;right:18px;bottom:18px;z-index:40;background:var(--accent);opacity:0;pointer-events:none;transition:opacity .2s;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+/* Lightbox do Blogger (padrão z-index:10) fica abaixo do .topbar (50) */
+.CSS_LIGHTBOX{z-index:100!important}
 .to-top.show{opacity:1;pointer-events:auto}
 
 @media(max-width:960px){.layout{grid-template-columns:minmax(0,1fr)}}
@@ -1329,13 +1331,17 @@ html[data-theme=dark] .Label li a:hover{background:var(--accent)}
             <b:widget-setting name='display'>LIST</b:widget-setting>
             <b:widget-setting name='selectedLabelsList'/>
             <b:widget-setting name='showType'>ALL</b:widget-setting>
-            <b:widget-setting name='showFreqNumbers'>false</b:widget-setting>
+            <b:widget-setting name='showFreqNumbers'>true</b:widget-setting>
           </b:widget-settings>
           <b:includable id='main'>
             <b:if cond='data:title'><h2><data:title/></h2></b:if>
             <ul>
               <b:loop values='data:labels' var='label'>
-                <li><a expr:href='data:label.url'><data:label.name/></a></li>
+                <li>
+                  <a expr:href='data:label.url'>
+                    <data:label.name/><span class='label-count'><data:label.count/></span>
+                  </a>
+                </li>
               </b:loop>
             </ul>
           </b:includable>
@@ -1344,10 +1350,7 @@ html[data-theme=dark] .Label li a:hover{background:var(--accent)}
     <span class='label-size'>
       <b:class expr:name='&quot;label-size-&quot; + data:label.cssSize'/>
       <a class='label-name' expr:href='data:label.url'>
-        <data:label.name/>
-        <b:if cond='data:this.showFreqNumbers'>
-          <span class='label-count'><data:label.count/></span>
-        </b:if>
+        <data:label.name/><span class='label-count'><data:label.count/></span>
       </a>
     </span>
   </b:loop>
@@ -1364,10 +1367,7 @@ html[data-theme=dark] .Label li a:hover{background:var(--accent)}
     <b:loop values='data:labels' var='label'>
       <li>
         <a class='label-name' expr:href='data:label.url'>
-          <data:label.name/>
-          <b:if cond='data:this.showFreqNumbers'>
-            <span class='label-count'><data:label.count/></span>
-          </b:if>
+          <data:label.name/><span class='label-count'><data:label.count/></span>
         </a>
       </li>
     </b:loop>
