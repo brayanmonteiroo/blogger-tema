@@ -89,10 +89,10 @@ Categoria → título → snippet → **autor · data** (sempre, se houver dados
 
 ## Imagens no corpo da matéria
 
-- Destaque (`article__hero`) + mesma imagem no body: dedupe **só** se a cópia for “solta” (`.separator` / link / `img` sem legenda)
-- **Nunca** esconder `.tr-caption-container` — senão sobra só a legenda
-- **Não** usar CSS `:first-of-type`/`:first-child` em `.separator` — a 1ª `.separator` do body pode ser outra foto (ex.: Baenão), não a do destaque
-- Estilos: `.tr-caption-container`, `.tr-caption`, `.separator` no `.post-body`
+- Destaque (`article__hero`): se o corpo **começa** com bloco de mídia (`.tr-caption-container` / `.separator` / `img`), esconde o bloco inteiro (URLs externas ≠ arquivo do hero — ex. `blogger_img_proxy` vs `gstatic`)
+- Mesmo arquivo “solto” mais abaixo: esconde; com legenda no meio do texto: **mantém**
+- CSS: `max-width:100%!important` em imgs do body — HTML colado traz `max-width` inline gigante e estoura o layout
+- **Não** usar CSS `:first-of-type` em `.separator` para dedupe
 
 ## SEO e compartilhamento (só código)
 

@@ -142,13 +142,14 @@ img{max-width:100%;height:auto}
 .article__meta-cats a:hover{border-color:var(--accent);color:var(--link)}
 .article__hero{margin:20px 0 0;border-radius:12px;overflow:hidden}
 .article__hero img{display:block;width:100%;height:auto}
-/* Imagens/legendas do editor Blogger (tabelas e .separator) */
-.post-body .tr-caption-container{margin:1.5rem auto;max-width:100%}
-.post-body .tr-caption-container td{padding:0}
-.post-body .tr-caption-container img{display:block;margin-inline:auto;max-width:100%;height:auto}
+/* Imagens/legendas do editor Blogger (tabelas e .separator).
+   !important: HTML colado (Google Images etc.) traz max-width inline gigante. */
+.post-body .tr-caption-container{margin:1.5rem auto;max-width:100%!important;width:100%!important}
+.post-body .tr-caption-container td{padding:0;max-width:100%}
+.post-body .tr-caption-container img{display:block;margin-inline:auto;max-width:100%!important;height:auto!important;width:auto}
 .post-body .tr-caption{display:block;padding:.5rem .25rem 0;font-size:.9rem;line-height:1.4;color:var(--muted);text-align:center}
 .post-body .separator{clear:both;margin:1.5rem 0;text-align:center}
-.post-body .separator img{display:inline-block;max-width:100%;height:auto;vertical-align:middle}
+.post-body .separator img{display:inline-block;max-width:100%!important;height:auto!important;vertical-align:middle}
 .post-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
 .post-nav__link{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;color:var(--title);min-height:72px;justify-content:center;transition:border-color .2s,color .2s;position:relative}
 .post-nav__link:hover{border-color:var(--accent);color:var(--link)}
@@ -168,9 +169,9 @@ img{max-width:100%;height:auto}
 .related__item a:hover{color:var(--link)}
 .related__thumb{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;background:var(--line)}
 .related__title{font-weight:600;font-size:.92rem;line-height:1.35}
-.post-body{margin-top:28px;font-size:1.05rem;line-height:1.75}
-.post-body img{border-radius:10px;height:auto}
-.post-body iframe,.post-body video,.post-body table{max-width:100%}
+.post-body{margin-top:28px;font-size:1.05rem;line-height:1.75;overflow-x:auto}
+.post-body img{border-radius:10px;max-width:100%!important;height:auto!important}
+.post-body iframe,.post-body video,.post-body table{max-width:100%!important}
 .post-body iframe[src*=youtube]{width:100%;height:auto;aspect-ratio:16/9}
 .post-body .separator a{margin-inline:0!important}
 .post-body blockquote{margin:24px 0;padding:6px 22px;border-left:4px solid var(--accent);font-size:1.15rem;font-style:italic}
@@ -1689,8 +1690,10 @@ html[data-theme=dark] .Label li a:hover{background:var(--accent)}
       time.textContent = `${Math.max(1, Math.round(words / 200))} min de leitura`;
     }
 
-    /* Só remove duplicata do destaque se for imagem “solta” (sem legenda).
-       Nunca esconde .tr-caption-container — senão fica só a legenda órfã. */
+    /* Dedupe do destaque:
+       1) Bloco de mídia no INÍCIO do corpo (= mesma foto do hero, URLs externas
+          diferem: blogger_img_proxy vs gstatic/cdn — esconde o bloco inteiro).
+       2) Mesmo arquivo “solto” (sem legenda) mais abaixo. */
     const hero = document.querySelector('.article__hero img');
     if (hero && body) {
       const fileOf = (src) => {
@@ -1701,15 +1704,33 @@ html[data-theme=dark] .Label li a:hover{background:var(--accent)}
           return '';
         }
       };
-      const heroFile = fileOf(hero.currentSrc || hero.src);
-      if (heroFile) {
-        const imgs = body.querySelectorAll('img');
-        for (const img of imgs) {
-          if (fileOf(img.currentSrc || img.src) !== heroFile) continue;
-          if (img.closest('.tr-caption-container')) break;
-          const wrap = img.closest('.separator') || img.closest('a') || img;
-          wrap.style.display = 'none';
-          break;
+      const mediaWrap = (img) =>
+        img.closest('.tr-caption-container')
+        || img.closest('.separator')
+        || img.closest('a')
+        || img;
+      const isEmptyPad = (el) => {
+        if (!el) return false;
+        if (el.querySelector('img,iframe,video,table')) return false;
+        return !(el.textContent || '').trim();
+      };
+      let lead = body.firstElementChild;
+      while (lead && isEmptyPad(lead)) lead = lead.nextElementSibling;
+      const leadImg = lead && (
+        lead.matches('img') ? lead
+        : lead.querySelector('img')
+      );
+      if (leadImg) {
+        mediaWrap(leadImg).style.display = 'none';
+      } else {
+        const heroFile = fileOf(hero.currentSrc || hero.src);
+        if (heroFile) {
+          for (const img of body.querySelectorAll('img')) {
+            if (fileOf(img.currentSrc || img.src) !== heroFile) continue;
+            if (img.closest('.tr-caption-container')) break;
+            mediaWrap(img).style.display = 'none';
+            break;
+          }
         }
       }
     }
